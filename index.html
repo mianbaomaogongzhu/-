@@ -163,10 +163,10 @@ function render(d){
   h+='<div class="trow"><span>目标</span><span class="v">'+k.target+'</span></div><div class="trow"><span>报名</span><span class="v" style="color:'+(k.registered?'var(--sage)':'var(--coral)')+';">'+(k.registered?'✅ 已报名':k.registration_window)+'</span></div><div class="trow"><span>每日</span><span class="v">'+k.daily_minutes_current+'分钟</span></div><div class="trow"><span>词汇</span><span class="v">'+k.vocab_count+'</span></div><div class="trow"><span>连续</span><span class="v">'+k.streak_days+'天🔥</span></div>';
   k.milestones.forEach(m=>{h+='<div class="ms '+(m.done?'done':'')+'"><div class="dot"></div><span>'+m.label+'</span></div>';});h+='</div></div>';
 
-  const ie=d.language_tracker.jlpt||d.language_tracker.ielts;const ieL=d.language_tracker.jlpt?'🇯🇵 JLPT':'🇬🇧 雅思';
-  h+='<div class="sec" onclick="event.stopPropagation();tog(this)"><div class="sec-h"><span class="t">'+ieL+'</span><span class="sub">'+(ie.baseline_score||'待测')+'</span><span class="arr">▶</span></div><div class="sec-b">';
+  [['jlpt','🇯🇵 JLPT'],['ielts','🇬🇧 雅思']].forEach(([key,lab])=>{const ie=d.language_tracker[key];if(!ie)return;
+  h+='<div class="sec" onclick="event.stopPropagation();tog(this)"><div class="sec-h"><span class="t">'+lab+'</span><span class="sub">'+(ie.baseline_score||'待测')+'</span><span class="arr">▶</span></div><div class="sec-b">';
   h+='<div class="trow"><span>目标</span><span class="v">'+ie.target+'</span></div><div class="trow"><span>基准</span><span class="v">'+(ie.baseline_score||'待测')+'</span></div><div class="trow"><span>考试</span><span class="v">'+(ie.exam_date||'待报名')+'</span></div>';
-  ie.milestones.forEach(m=>{h+='<div class="ms '+(m.done?'done':'')+'"><div class="dot"></div><span>'+m.label+'</span></div>';});h+='</div></div>';
+  ie.milestones.forEach(m=>{h+='<div class="ms '+(m.done?'done':'')+'"><div class="dot"></div><span>'+m.label+'</span></div>';});h+='</div></div>';});
 
   h+='<div class="sec" onclick="event.stopPropagation();tog(this)"><div class="sec-h"><span class="t">💼 职业</span><span class="sub">'+d.career.target_city+'</span><span class="arr">▶</span></div><div class="sec-b">';
   h+='<div class="trow"><span>Dream</span><span class="v" style="font-size:11px">'+d.career.dream_job+'</span></div>';

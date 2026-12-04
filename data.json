@@ -235,6 +235,30 @@
           "done": false
         }
       ]
+    },
+    "ielts": {
+      "target": "总分7.0（申请香港 / 英国研究生用）",
+      "baseline_score": "TOEFL iBT 90",
+      "exam_registered": false,
+      "exam_date": "2028年（成绩有效期2年，申请前一年考）",
+      "milestones": [
+        {
+          "label": "定一个考试时间",
+          "done": false
+        },
+        {
+          "label": "剑桥真题定位模考",
+          "done": false
+        },
+        {
+          "label": "集中备考4–5周",
+          "done": false
+        },
+        {
+          "label": "考试！",
+          "done": false
+        }
+      ]
     }
   },
   "career": {
