@@ -51,13 +51,13 @@
       {
         "id": "dt1",
         "text": "韩语背10个新词（状态差保底5个）",
-        "done": false,
+        "done": true,
         "recurring": true
       },
       {
         "id": "dt2",
         "text": "法语背10个新词（状态差保底5个）",
-        "done": false,
+        "done": true,
         "recurring": true
       },
       {
@@ -279,12 +279,12 @@
       "registration_window": "暂不考试",
       "registered": false,
       "daily_minutes_current": 15,
-      "vocab_count": 6,
-      "streak_days": 0,
+      "vocab_count": 10,
+      "streak_days": 1,
       "milestones": [
         {
           "label": "重新开始每日背词",
-          "done": false
+          "done": true
         },
         {
           "label": "累计200词",
@@ -303,12 +303,12 @@
     },
     "french": {
       "target": "每日打卡（跟着法语课）",
-      "vocab_count": 0,
-      "streak_days": 0,
+      "vocab_count": 10,
+      "streak_days": 1,
       "milestones": [
         {
           "label": "开始每日背词",
-          "done": false
+          "done": true
         },
         {
           "label": "累计200词",
