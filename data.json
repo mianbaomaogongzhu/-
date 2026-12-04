@@ -55,6 +55,12 @@
         "recurring": true
       },
       {
+        "id": "dt2",
+        "text": "法语背10个新词（状态差保底5个）",
+        "done": false,
+        "recurring": true
+      },
+      {
         "id": "dt20261204a",
         "text": "确认招聘会的Peatix预约",
         "done": true,
@@ -293,6 +299,12 @@
           "done": false
         }
       ]
+    },
+    "french": {
+      "target": "每日打卡（跟着法语课）",
+      "vocab_count": 0,
+      "streak_days": 0,
+      "milestones": []
     },
     "jlpt": {
       "target": "N1（2027年7月）",
