@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EEF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="单词本">
+<title>星星的单词本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FCF8FB; --milk:#FFFFFF; --blush:#F3C6D6; --rose:#AD5A7C; --rose-soft:#F9E3EB;
+  --ink:#5B3A4A; --ink2:#9A7C8A; --sky:#CFE1F4; --sky-ink:#4D6A8C; --lilac:#DCD2F2; --lilac-ink:#6A5A99;
+  --halo:#D8B76B;
+  --ui:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  --zh-serif:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --ko:"Gowun Batang","Apple SD Gothic Neo","Noto Serif KR",serif;
+  --fr:"Cormorant Garamond","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ui);color:var(--ink);line-height:1.6;min-height:100vh;min-height:100dvh;
+  background:
+    radial-gradient(60% 28% at 15% 8%,#fff 0,transparent 70%),
+    radial-gradient(50% 22% at 88% 18%,#fff 0,transparent 70%),
+    linear-gradient(180deg,#E3EDFA 0,#F6EEF6 38%,#FBE9F0 100%) fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+main>section{flex:1;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+/* 拱形圣卡：整个页面唯一的造型 */
+.arch{
+  background:var(--milk);border-radius:999px 999px 28px 28px;position:relative;
+  box-shadow:0 18px 40px -22px rgba(173,90,124,.45);
+}
+.arch::before{content:"";position:absolute;inset:7px;border:1px solid var(--halo);border-radius:inherit;opacity:.55;pointer-events:none}
+
+/* 首页 */
+.title{text-align:center;padding:14px 0 22px}
+.title h1{font-family:var(--zh-serif);font-weight:600;font-size:26px;letter-spacing:.12em}
+.title p{font-size:13px;color:var(--ink2);margin-top:2px}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.deck{padding:54px 14px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:330px}
+.deck .native{font-size:25px;line-height:1.2}
+.deck .native.ko{font-family:var(--ko);font-weight:700}
+.deck .native.fr{font-family:var(--fr);font-weight:600;font-style:italic;font-size:29px}
+.deck .zh{font-size:12px;color:var(--ink2);margin-top:2px}
+.deck .num{font-family:var(--ko);font-weight:700;font-size:50px;line-height:1;margin-top:20px}
+.deck .num small{font-family:var(--ui);font-size:13px;font-weight:400;margin-left:3px;color:var(--ink2)}
+.deck .split{font-size:12px;color:var(--ink2);margin-top:6px}
+.deck .state{font-family:var(--zh-serif);font-size:17px;margin-top:26px}
+.deck .sub{font-size:12px;color:var(--ink2);margin-top:6px;padding:0 4px}
+.deck .grow{flex:1}
+.btn{display:block;width:100%;padding:12px 10px;border-radius:999px;background:var(--rose);color:#fff;font-size:15px;font-weight:600;margin-top:16px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--rose-soft);color:var(--rose)}
+.link{font-size:12.5px;color:var(--rose);text-decoration:underline;text-underline-offset:3px;margin-top:10px;padding:4px}
+.deck .foot{font-size:11.5px;color:var(--ink2);margin-top:12px;line-height:1.5}
+.deck .foot b{color:var(--halo);font-weight:600}
+.homefoot{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2)}
+.homefoot button{color:var(--rose);padding:6px 2px;text-align:left}
+.homefoot .gear{white-space:nowrap}
+
+/* 背词 */
+.bar{display:flex;align-items:center;gap:12px;height:40px}
+.bar .back{font-size:28px;line-height:1;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.7)}
+.prog{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.8);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--halo);border-radius:5px;transition:width .25s}
+.bar .count{font-size:12.5px;color:var(--ink2);min-width:44px;text-align:right}
+.card{margin-top:16px;flex:1;min-height:400px;max-height:640px;padding:74px 26px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.halo{position:absolute;top:34px;left:50%;width:74px;height:22px;margin-left:-37px}
+.halo ellipse{fill:none;stroke:var(--halo);stroke-width:2.2}
+.card.enter .halo{animation:glow .7s ease-out}
+@keyframes glow{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tagnew{font-size:11.5px;color:var(--halo);border:1px solid var(--halo);border-radius:999px;padding:1px 10px;margin-bottom:10px}
+.word{line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.word.ko{font-family:var(--ko);font-weight:700}
+.word.fr{font-family:var(--fr);font-weight:600}
+.word.s1{font-size:58px}.word.s2{font-size:44px}.word.s3{font-size:32px}
+.front .word{margin-top:auto}
+.say{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--rose);background:var(--rose-soft);border-radius:999px;padding:7px 14px;margin-top:16px}
+.say svg{width:16px;height:16px}
+.say.mini{padding:6px;margin:0 0 0 6px;vertical-align:middle}
+.hint{margin-top:auto;font-size:12.5px;color:var(--ink2)}
+.back-face .word.s1{font-size:38px}.back-face .word.s2{font-size:32px}.back-face .word.s3{font-size:26px}
+.meaning{font-family:var(--zh-serif);font-size:27px;font-weight:600;margin-top:14px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--lilac);color:var(--lilac-ink)}
+.tag.f{background:var(--rose-soft);color:var(--rose)}
+.tag.m{background:var(--sky);color:var(--sky-ink)}
+.tag.hanja{background:#F7EFD9;color:#8A6A1F;font-family:var(--zh-serif);font-size:13px}
+.ex{margin-top:22px;padding-top:18px;border-top:1px dashed var(--blush);width:100%}
+.ex .src{font-size:20px;line-height:1.5}
+.ex .src.ko{font-family:var(--ko)}
+.ex .src.fr{font-family:var(--fr);font-size:23px;font-weight:500}
+.ex .tr{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.note{font-size:13px;color:var(--ink2);margin-top:14px;background:var(--pearl);border-radius:14px;padding:8px 12px;text-align:left;width:100%}
+.actions{display:grid;gap:10px;margin-top:16px;margin-bottom:auto}
+.actions.three{grid-template-columns:1fr 1fr 1fr}
+.grade{padding:11px 4px 9px;border-radius:20px;font-size:16px;font-weight:600;line-height:1.3}
+.grade small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.grade.again{background:var(--sky);color:var(--sky-ink)}
+.grade.hard{background:var(--lilac);color:var(--lilac-ink)}
+.grade.good{background:var(--rose);color:#fff}
+.grade:active,.reveal:active{transform:scale(.97)}
+.reveal{padding:15px;border-radius:999px;background:var(--milk);color:var(--rose);font-size:16px;font-weight:600;box-shadow:0 10px 24px -18px rgba(173,90,124,.6)}
+
+/* 背完 / 设置 */
+.panel{margin-top:16px;padding:86px 26px 30px;text-align:center}
+.panel h2{font-family:var(--zh-serif);font-size:23px;font-weight:600}
+.panel p{font-size:14px;color:var(--ink2);margin-top:8px}
+.stats{display:flex;justify-content:center;gap:26px;margin:22px 0 6px}
+.stats div{font-size:12px;color:var(--ink2)}
+.stats b{display:block;font-family:var(--ko);font-size:38px;line-height:1.15;color:var(--ink);font-weight:700}
+.sheet{background:var(--milk);border-radius:28px;padding:22px 20px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(173,90,124,.45)}
+.sheet h2{font-family:var(--zh-serif);font-size:18px;margin-bottom:4px}
+.sheet h2:not(:first-child){margin-top:26px}
+.sheet p{font-size:13px;color:var(--ink2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rose-soft);font-size:15px}
+.row:last-of-type{border-bottom:0}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--rose)}
+.row input[type=range]{flex:1;max-width:170px;accent-color:var(--rose)}
+.field{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--blush);font:inherit;font-size:14px;background:var(--pearl);color:var(--ink)}
+.msg{font-size:13px;margin-top:10px;min-height:20px}
+.msg.ok{color:#4F8A66}.msg.err{color:#B4534B}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:350px){.decks{grid-template-columns:1fr}.deck{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home">
+  <div class="title">
+    <h1>星星的单词本</h1>
+    <p id="today"></p>
+  </div>
+  <div class="decks" id="decks"></div>
+  <div class="homefoot">
+    <button id="syncline" data-act="sync"></button>
+    <button class="gear" data-act="settings">设置</button>
+  </div>
+</section>
+
+<section id="study" hidden>
+  <div class="bar">
+    <button class="back" data-act="home" aria-label="回首页">‹</button>
+    <div class="prog"><i id="progbar"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="arch card" id="card" role="button" tabindex="0" data-act="flip"></div>
+  <div class="actions" id="actions"></div>
+</section>
+
+<section id="done" hidden>
+  <div class="bar"><button class="back" data-act="home" aria-label="回首页">‹</button></div>
+  <div class="arch panel" id="donepanel"></div>
+</section>
+
+<section id="settings" hidden>
+  <div class="bar"><button class="back" data-act="home" aria-label="回首页">‹</button></div>
+  <div class="sheet">
+    <h2>朗读</h2>
+    <label class="row">出现新卡片时自动读单词<input type="checkbox" id="setWord"></label>
+    <label class="row">翻面后自动读例句<input type="checkbox" id="setEx"></label>
+    <label class="row">语速<input type="range" id="setRate" min="0.6" max="1.2" step="0.1"></label>
+    <div class="pair">
+      <button class="btn ghost" data-act="test-ko">试听韩语</button>
+      <button class="btn ghost" data-act="test-fr">试听法语</button>
+    </div>
+    <p class="msg" id="voicemsg"></p>
+
+    <h2>进度同步</h2>
+    <p>填一次 GitHub 密钥，背词进度就会存回仓库，换手机也不会丢。密钥只保存在这台设备的浏览器里。</p>
+    <input class="field" id="setToken" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn" data-act="save-token">保存并同步</button>
+    <p class="msg" id="syncmsg"></p>
+  </div>
+</section>
+
+</main>
+<script>
+"use strict";
+/* ---------- 配置 ---------- */
+const LANGS = {
+  ko:{native:"한국어", zh:"韩语", tts:"ko-KR", sample:"안녕하세요"},
+  fr:{native:"Français", zh:"法语", tts:"fr-FR", sample:"Bonjour"}
+};
+const NEW_PER_DAY = 10;      // 每门每天新词
+const REVIEW_CAP  = 30;      // 每门每天最多复习，欠下的自动顺延
+const FLOOR       = 5;       // 保底张数，背满就算今天打卡
+const STEPS = [1,3,7,15,30,60,120]; // 记忆曲线间隔（天）
+const DAY_SHIFT_H = 4;       // 凌晨4点前算前一天
+
+const CFG = (() => {
+  const host = location.hostname;
+  const parts = location.pathname.split("/").filter(Boolean);
+  if (parts.length && /\.html?$/.test(parts[parts.length-1])) parts.pop();
+  const pages = host.endsWith(".github.io");
+  return {
+    owner: pages ? host.split(".")[0] : "mianbaomaogongzhu",
+    repo:  pages && parts[0] ? parts[0] : "-",
+    dir:   pages ? parts.slice(1).join("/") : "words",
+    branch:"words-progress"
+  };
+})();
+const PROGRESS_PATH = (CFG.dir ? CFG.dir + "/" : "") + "progress.json";
+const API = `https://api.github.com/repos/${CFG.owner}/${encodeURIComponent(CFG.repo)}/contents/${PROGRESS_PATH}`;
+const RAW = `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${PROGRESS_PATH}`;
+
+/* ---------- 日期 ---------- */
+const pad = n => String(n).padStart(2,"0");
+const fmtDate = t => `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+function dayKey(d){ d = d || new Date(); return fmtDate(new Date(d.getTime() - DAY_SHIFT_H*3600e3)); }
+function addDays(key,n){ const [y,m,d] = key.split("-").map(Number); return fmtDate(new Date(y,m-1,d+n)); }
+function daysBetween(a,b){ const p = k => { const [y,m,d] = k.split("-").map(Number); return Date.UTC(y,m-1,d); }; return Math.round((p(b)-p(a))/864e5); }
+
+/* ---------- 记忆曲线 ---------- */
+function rate(card, grade, today){
+  const c = card ? Object.assign({}, card) : {box:0, reps:0, laps:0, first:today};
+  c.reps++; c.last = Date.now();
+  if (grade === "again"){ if (c.box > 0) c.laps++; c.box = 0; c.due = today; }
+  else if (grade === "hard"){ c.box = Math.max(1, c.box-1); c.due = addDays(today, STEPS[c.box-1]); }
+  else { c.box = Math.min(c.box+1, STEPS.length); c.due = addDays(today, STEPS[c.box-1]); }
+  return c;
+}
+
+/* ---------- 状态 ---------- */
+let WORDS = [], BY_ID = {};
+let P = {v:1, cards:{}, log:{}};
+let SET = {token:"", autoWord:true, autoEx:true, rate:0.9};
+let S = null;
+let dirty = false, changeRev = 0, syncing = false, syncAgain = false, sinceSync = 0;
+let syncState = {kind:"local", text:""};
+
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function saveLocal(){ store.set("wb.progress", P); store.set("wb.dirty", dirty); }
+function touch(){ dirty = true; changeRev++; saveLocal(); }
+function logFor(day, lang){
+  if (!P.log[day]) P.log[day] = {};
+  if (!P.log[day][lang]) P.log[day][lang] = {n:0, r:0, d:0};
+  return P.log[day][lang];
+}
+
+/* ---------- 今天要背的 ---------- */
+function buildQueue(lang, mode){
+  const today = dayKey();
+  const lg = (P.log[today] && P.log[today][lang]) || {n:0, r:0, d:0};
+  const list = WORDS.filter(w => w.lang === lang);
+  const fresh = list.filter(w => !P.cards[w.id]);
+  if (mode === "extra") return fresh.slice(0, FLOOR);
+  const due = list.filter(w => P.cards[w.id] && P.cards[w.id].due <= today)
+                  .sort((a,b) => P.cards[a.id].due < P.cards[b.id].due ? -1 : P.cards[a.id].due > P.cards[b.id].due ? 1 : 0);
+  let q = due.slice(0, Math.max(0, REVIEW_CAP - lg.r)).concat(fresh.slice(0, Math.max(0, NEW_PER_DAY - lg.n)));
+  if (mode === "mini") q = q.slice(0, FLOOR);
+  return q;
+}
+function streak(lang){
+  const ok = k => { const l = P.log[k] && P.log[k][lang]; return !!(l && (l.d >= FLOOR || l.c)); };
+  let day = dayKey(), n = 0;
+  if (!ok(day)) day = addDays(day, -1);
+  while (ok(day)){ n++; day = addDays(day, -1); }
+  return n;
+}
+
+/* ---------- 朗读 ---------- */
+let VOICES = [];
+function loadVoices(){ if ("speechSynthesis" in window) VOICES = speechSynthesis.getVoices() || []; }
+function pickVoice(lang){
+  const want = LANGS[lang].tts.toLowerCase(), pre = want.slice(0,2);
+  const norm = v => (v.lang || "").replace("_","-").toLowerCase();
+  return VOICES.find(v => norm(v) === want) || VOICES.find(v => norm(v).startsWith(pre)) || null;
+}
+function speak(text, lang){
+  if (!("speechSynthesis" in window) || !text) return false;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANGS[lang].tts; u.rate = SET.rate;
+    const v = pickVoice(lang); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ---------- 同步 ---------- */
+const b64enc = s => { const b = new TextEncoder().encode(s); let t = ""; for (let i=0;i<b.length;i+=0x8000) t += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(t); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c => c.charCodeAt(0)));
+const langKeys = () => Object.keys(LANGS);
+
+function merge(a, b){
+  const out = {v:1, cards:Object.assign({}, a.cards), log:{}};
+  for (const id in (b.cards || {})){
+    const mine = out.cards[id], theirs = b.cards[id];
+    if (!mine || (theirs.last||0) > (mine.last||0)) out.cards[id] = theirs;
+  }
+  const days = new Set(Object.keys(a.log||{}).concat(Object.keys(b.log||{})));
+  for (const d of days){
+    for (const l of langKeys()){
+      const x = (a.log && a.log[d] && a.log[d][l]) || null, y = (b.log && b.log[d] && b.log[d][l]) || null;
+      if (!x && !y) continue;
+      const g = k => Math.max((x && x[k])||0, (y && y[k])||0);
+      const m = {n:g("n"), r:g("r"), d:g("d")}; if (g("c")) m.c = 1;
+      (out.log[d] = out.log[d] || {})[l] = m;
+    }
+  }
+  return out;
+}
+function same(a, b){
+  const ac = a.cards||{}, bc = b.cards||{};
+  if (Object.keys(ac).length !== Object.keys(bc).length) return false;
+  for (const id in ac){ if (!bc[id] || bc[id].last !== ac[id].last || bc[id].due !== ac[id].due) return false; }
+  const al = a.log||{}, bl = b.log||{};
+  const days = new Set(Object.keys(al).concat(Object.keys(bl)));
+  for (const d of days) for (const l of langKeys()){
+    const x = (al[d] && al[d][l]) || {}, y = (bl[d] && bl[d][l]) || {};
+    for (const k of ["n","r","d","c"]) if ((x[k]||0) !== (y[k]||0)) return false;
+  }
+  return true;
+}
+function ghHeaders(){ return {"Authorization":"Bearer " + SET.token, "Accept":"application/vnd.github+json"}; }
+async function ghGet(){
+  const r = await fetch(API + "?ref=" + CFG.branch, {headers:ghHeaders(), cache:"no-store"});
+  if (r.status === 404) return {data:null, sha:null};
+  if (r.status === 401) throw new Error("密钥不对或已过期");
+  if (!r.ok) throw new Error("读取失败（" + r.status + "）");
+  const j = await r.json();
+  return {data:JSON.parse(b64dec(j.content)), sha:j.sha};
+}
+async function ghPut(data, sha){
+  const body = {message:"📚 背词进度 " + dayKey(), content:b64enc(JSON.stringify(data)), branch:CFG.branch};
+  if (sha) body.sha = sha;
+  const r = await fetch(API, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, ghHeaders()), body:JSON.stringify(body)});
+  if (r.status === 409 || r.status === 422) return "conflict";
+  if (r.status === 401) throw new Error("密钥不对或已过期");
+  if (r.status === 403 || r.status === 404) throw new Error("这个密钥没有这个仓库的写入权限");
+  if (!r.ok) throw new Error("保存失败（" + r.status + "）");
+  return "ok";
+}
+async function sync(){
+  if (!SET.token){ setSync("local"); return false; }
+  if (syncing){ syncAgain = true; return false; }
+  syncing = true; setSync("busy");
+  let ok = false;
+  try{
+    for (let i=0; i<3; i++){
+      const got = await ghGet();
+      if (got.data){ P = merge(P, got.data); saveLocal(); }
+      if (got.data && same(P, got.data)){ dirty = false; saveLocal(); ok = true; break; }
+      const rev = changeRev;
+      const res = await ghPut(P, got.sha);
+      if (res === "conflict") continue;
+      if (rev === changeRev){ dirty = false; saveLocal(); }
+      ok = true; break;
+    }
+    if (!ok) throw new Error("同步冲突，等下再试");
+    sinceSync = 0;
+    const t = new Date(); setSync("ok", pad(t.getHours()) + ":" + pad(t.getMinutes()));
+  }catch(e){ setSync("err", e.message || "网络不通"); }
+  syncing = false;
+  if (syncAgain){ syncAgain = false; return sync(); }
+  if (!S) renderHome();
+  return ok;
+}
+async function pullPublic(){ // 没填密钥时也把仓库里的进度读下来
+  try{
+    const r = await fetch(RAW + "?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) return;
+    P = merge(P, await r.json()); saveLocal();
+  }catch(e){}
+}
+function setSync(kind, text){
+  syncState = {kind, text:text||""};
+  const el = document.getElementById("syncline"); if (!el) return;
+  el.textContent = kind === "ok" ? "已同步 " + text
+    : kind === "busy" ? "同步中…"
+    : kind === "err" ? "同步失败：" + text + "，点这里重试"
+    : "进度只存在这台设备上";
+  const m = document.getElementById("syncmsg");
+  if (m && !document.getElementById("settings").hidden){
+    m.className = "msg " + (kind === "ok" ? "ok" : kind === "err" ? "err" : "");
+    m.textContent = kind === "ok" ? "同步好了，进度已存回仓库。" : kind === "err" ? text : kind === "busy" ? "同步中…" : "";
+  }
+}
+
+/* ---------- 画面 ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const HALO = '<svg class="halo" viewBox="0 0 74 22" aria-hidden="true"><ellipse cx="37" cy="11" rx="34" ry="8.5"/></svg>';
+
+function show(id){
+  for (const s of ["home","study","done","settings"]) $(s).hidden = s !== id;
+  window.scrollTo(0,0);
+}
+function renderHome(){
+  const d = new Date(Date.now() - DAY_SHIFT_H*3600e3);
+  $("today").textContent = `${d.getMonth()+1}月${d.getDate()}日 星期${"日一二三四五六"[d.getDay()]}`;
+  $("decks").innerHTML = langKeys().map(l => {
+    const L = LANGS[l], all = WORDS.filter(w => w.lang === l);
+    const q = buildQueue(l), rev = q.filter(w => P.cards[w.id]).length, nw = q.length - rev;
+    const learned = all.filter(w => P.cards[w.id]).length, fresh = all.length - learned, st = streak(l);
+    let body;
+    if (!all.length){
+      body = `<div class="state">词库还是空的</div><div class="sub">跟小苏说「加词」，新词就会出现在这里</div><div class="grow"></div>`;
+    } else if (q.length){
+      body = `<div class="num">${q.length}<small>张</small></div>
+        <div class="split">复习 ${rev}　新词 ${nw}</div><div class="grow"></div>
+        <button class="btn" data-act="start" data-lang="${l}">开始背</button>
+        ${q.length > FLOOR ? `<button class="link" data-act="mini" data-lang="${l}">今天只背 ${FLOOR} 张</button>` : ""}`;
+    } else {
+      body = `<div class="state">今天背完了</div><div class="sub">${fresh ? "还有 " + fresh + " 个没见过的词" : "词库里的词都见过了"}</div><div class="grow"></div>
+        ${fresh ? `<button class="btn ghost" data-act="extra" data-lang="${l}">再背 ${Math.min(FLOOR,fresh)} 个新词</button>` : ""}`;
+    }
+    return `<div class="arch deck">
+      <div class="native ${l}" lang="${l}">${L.native}</div><div class="zh">${L.zh}</div>
+      ${body}
+      <div class="foot">${st ? `<b>连续 ${st} 天</b><br>` : ""}${all.length ? `已学 ${learned} / ${all.length}` : ""}</div>
+    </div>`;
+  }).join("");
+  setSync(syncState.kind, syncState.text);
+}
+
+function sizeClass(w){ const n = Array.from(w).length; return n <= 6 ? "s1" : n <= 13 ? "s2" : "s3"; }
+function tagsFor(w){
+  const t = [];
+  if (w.pos) t.push(`<span class="tag">${esc(w.pos)}</span>`);
+  if (w.gender === "f") t.push(`<span class="tag f">阴性</span>`);
+  if (w.gender === "m") t.push(`<span class="tag m">阳性</span>`);
+  if (w.hanja) t.push(`<span class="tag hanja">汉字 ${esc(w.hanja)}</span>`);
+  return t.length ? `<div class="tags">${t.join("")}</div>` : "";
+}
+function hintDays(prev, grade){
+  const today = dayKey(), n = daysBetween(today, rate(prev, grade, today).due);
+  return n + " 天后";
+}
+function renderCard(enter){
+  const w = BY_ID[S.queue[0]], l = w.lang, prev = P.cards[w.id];
+  const card = $("card");
+  card.className = "arch card " + (S.flipped ? "back-face" : "front") + (enter ? " enter" : "");
+  if (!S.flipped){
+    card.innerHTML = `${HALO}
+      ${prev ? "" : `<span class="tagnew">新词</span>`}
+      <div class="word ${l} ${sizeClass(w.word)}" lang="${l}">${esc(w.word)}</div>
+      <button class="say" data-act="say-word">${SPK}再听一遍</button>
+      <p class="hint">点卡片看意思</p>`;
+    $("actions").className = "actions";
+    $("actions").innerHTML = `<button class="reveal" data-act="flip">看意思</button>`;
+  } else {
+    card.innerHTML = `${HALO}
+      <div class="word ${l} ${sizeClass(w.word)}" lang="${l}">${esc(w.word)}<button class="say mini" data-act="say-word" aria-label="读单词">${SPK}</button></div>
+      <div class="meaning">${esc(w.meaning)}</div>
+      ${tagsFor(w)}
+      ${w.example ? `<div class="ex"><div class="src ${l}" lang="${l}">${esc(w.example)}<button class="say mini" data-act="say-ex" aria-label="读例句">${SPK}</button></div>
+        ${w.exampleMeaning ? `<div class="tr">${esc(w.exampleMeaning)}</div>` : ""}</div>` : ""}
+      ${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}`;
+    $("actions").className = "actions three";
+    $("actions").innerHTML = `
+      <button class="grade again" data-act="grade" data-g="again">忘了<small>等下再来</small></button>
+      <button class="grade hard" data-act="grade" data-g="hard">模糊<small>${hintDays(prev,"hard")}</small></button>
+      <button class="grade good" data-act="grade" data-g="good">记得<small>${hintDays(prev,"good")}</small></button>`;
+  }
+  $("progbar").style.width = (S.done / S.total * 100) + "%";
+  $("count").textContent = S.done + " / " + S.total;
+}
+function startSession(lang, mode){
+  const q = buildQueue(lang, mode).map(w => w.id);
+  if (!q.length) return;
+  S = {lang, mode, queue:q, flipped:false, done:0, total:q.length};
+  show("study"); renderCard(true);
+  if (SET.autoWord) speak(BY_ID[q[0]].word, lang);
+}
+function flip(){
+  if (!S || S.flipped) return;
+  S.flipped = true; renderCard(false);
+  const w = BY_ID[S.queue[0]];
+  if (SET.autoEx && w.example) speak(w.example, w.lang);
+}
+function grade(g){
+  if (!S || !S.flipped) return;
+  const w = BY_ID[S.queue[0]], today = dayKey(), prev = P.cards[w.id], wasNew = !prev;
+  P.cards[w.id] = rate(prev, g, today);
+  const lg = logFor(today, S.lang);
+  if (wasNew) lg.n++;
+  if (g !== "again"){ lg.d++; if (!wasNew && prev.first !== today) lg.r++; }
+  S.queue.shift();
+  if (g === "again") S.queue.splice(Math.min(3, S.queue.length), 0, w.id); else S.done++;
+  touch(); sinceSync++;
+  if (!S.queue.length) return finish();
+  S.flipped = false; renderCard(true);
+  if (SET.autoWord) speak(BY_ID[S.queue[0]].word, S.lang);
+  if (sinceSync >= 10) sync();
+}
+function finish(){
+  const lang = S.lang, today = dayKey(), lg = logFor(today, lang);
+  if (!buildQueue(lang).length){ lg.c = 1; touch(); }
+  const left = buildQueue(lang).length, st = streak(lang);
+  const fresh = WORDS.filter(w => w.lang === lang && !P.cards[w.id]).length;
+  S = null;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("donepanel").innerHTML = `${HALO}
+    <h2>${left ? "这一轮背完了" : "今天的" + LANGS[lang].zh + "背完了"}</h2>
+    <p>${st ? "已经连续 " + st + " 天" : "再背满 " + Math.max(1, FLOOR - lg.d) + " 张，今天就算打卡"}</p>
+    <div class="stats"><div><b>${lg.n}</b>今天的新词</div><div><b>${lg.r}</b>今天的复习</div></div>
+    ${left ? `<button class="btn" data-act="start" data-lang="${lang}">继续背剩下的 ${left} 张</button>`
+           : fresh ? `<button class="btn ghost" data-act="extra" data-lang="${lang}">再背 ${Math.min(FLOOR,fresh)} 个新词</button>` : ""}
+    <button class="btn ghost" data-act="home">回首页</button>`;
+  show("done");
+  sync();
+}
+function openSettings(){
+  $("setWord").checked = SET.autoWord; $("setEx").checked = SET.autoEx; $("setRate").value = SET.rate;
+  $("setToken").value = SET.token; $("voicemsg").textContent = ""; $("syncmsg").textContent = "";
+  show("settings");
+}
+function testVoice(lang){
+  loadVoices();
+  const has = pickVoice(lang), ok = speak(LANGS[lang].sample, lang), m = $("voicemsg");
+  m.className = "msg " + (ok && has ? "ok" : "err");
+  m.textContent = !ok ? "这个浏览器不支持朗读。" : has ? "正在读：" + LANGS[lang].sample
+    : "这台设备没找到" + LANGS[lang].zh + "语音，去系统设置的「朗读内容 / 文字转语音」里下载一个就好。";
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "say-word"){ e.stopPropagation(); const w = BY_ID[S.queue[0]]; speak(w.word, w.lang); return; }
+  if (act === "say-ex"){ e.stopPropagation(); const w = BY_ID[S.queue[0]]; speak(w.example, w.lang); return; }
+  if (act === "flip") return flip();
+  if (act === "grade") return grade(b.dataset.g);
+  if (act === "start") return startSession(b.dataset.lang, "normal");
+  if (act === "mini")  return startSession(b.dataset.lang, "mini");
+  if (act === "extra") return startSession(b.dataset.lang, "extra");
+  if (act === "home"){ S = null; if ("speechSynthesis" in window) speechSynthesis.cancel(); renderHome(); show("home"); if (dirty) sync(); return; }
+  if (act === "settings") return openSettings();
+  if (act === "sync"){ if (SET.token) sync(); else openSettings(); return; }
+  if (act === "test-ko") return testVoice("ko");
+  if (act === "test-fr") return testVoice("fr");
+  if (act === "save-token"){
+    SET.token = $("setToken").value.trim(); store.set("wb.settings", SET);
+    if (!SET.token){ setSync("local"); $("syncmsg").className = "msg"; $("syncmsg").textContent = "已清除密钥，进度只存在这台设备上。"; return; }
+    dirty = true; sync(); return;
+  }
+});
+$("card").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } });
+$("setWord").addEventListener("change", e => { SET.autoWord = e.target.checked; store.set("wb.settings", SET); });
+$("setEx").addEventListener("change", e => { SET.autoEx = e.target.checked; store.set("wb.settings", SET); });
+$("setRate").addEventListener("input", e => { SET.rate = Number(e.target.value); store.set("wb.settings", SET); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && dirty) sync(); });
+
+/* ---------- 启动 ---------- */
+async function loadWords(){
+  try{
+    const r = await fetch("words.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    WORDS = j.words || []; store.set("wb.words", WORDS);
+  }catch(e){ WORDS = store.get("wb.words", []); }
+  BY_ID = {}; for (const w of WORDS) BY_ID[w.id] = w;
+}
+async function boot(){
+  SET = Object.assign(SET, store.get("wb.settings", {}));
+  P = Object.assign({v:1, cards:{}, log:{}}, store.get("wb.progress", {}));
+  dirty = !!store.get("wb.dirty", false);
+  if ("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  await loadWords();
+  renderHome();
+  if (SET.token) await sync(); else { await pullPublic(); setSync("local"); }
+  if (!S) renderHome();
+}
+boot();
+</script>
+</body>
+</html>

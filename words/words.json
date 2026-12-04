@@ -1,0 +1,253 @@
+{
+ "meta": {
+  "owner": "星星",
+  "last_updated": "2026-12-04",
+  "updated_by": "小苏",
+  "next_id": {
+   "ko": 11,
+   "fr": 11
+  }
+ },
+ "words": [
+  {
+   "id": "ko_0001",
+   "lang": "ko",
+   "word": "도서관",
+   "meaning": "图书馆",
+   "pos": "名",
+   "hanja": "圖書館",
+   "example": "도서관에서 공부해요.",
+   "exampleMeaning": "我在图书馆学习。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0002",
+   "lang": "ko",
+   "word": "약속",
+   "meaning": "约定、约会",
+   "pos": "名",
+   "hanja": "約束",
+   "example": "친구와 약속이 있어요.",
+   "exampleMeaning": "我和朋友有约。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0003",
+   "lang": "ko",
+   "word": "준비",
+   "meaning": "准备",
+   "pos": "名",
+   "hanja": "準備",
+   "example": "준비 다 됐어요?",
+   "exampleMeaning": "都准备好了吗？",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0004",
+   "lang": "ko",
+   "word": "시간",
+   "meaning": "时间",
+   "pos": "名",
+   "hanja": "時間",
+   "example": "시간이 없어요.",
+   "exampleMeaning": "没有时间。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0005",
+   "lang": "ko",
+   "word": "운동",
+   "meaning": "运动",
+   "pos": "名",
+   "hanja": "運動",
+   "example": "매일 운동을 해요.",
+   "exampleMeaning": "每天都运动。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0006",
+   "lang": "ko",
+   "word": "기분",
+   "meaning": "心情",
+   "pos": "名",
+   "hanja": "氣分",
+   "example": "오늘 기분이 좋아요.",
+   "exampleMeaning": "今天心情很好。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0007",
+   "lang": "ko",
+   "word": "경험",
+   "meaning": "经验、经历",
+   "pos": "名",
+   "hanja": "經驗",
+   "example": "좋은 경험이었어요.",
+   "exampleMeaning": "是一次很好的经历。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0008",
+   "lang": "ko",
+   "word": "여행",
+   "meaning": "旅行",
+   "pos": "名",
+   "hanja": "旅行",
+   "example": "여행을 가고 싶어요.",
+   "exampleMeaning": "想去旅行。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0009",
+   "lang": "ko",
+   "word": "고민",
+   "meaning": "烦恼",
+   "pos": "名",
+   "hanja": "苦悶",
+   "example": "요즘 고민이 많아요.",
+   "exampleMeaning": "最近烦恼很多。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0010",
+   "lang": "ko",
+   "word": "분위기",
+   "meaning": "氛围",
+   "pos": "名",
+   "hanja": "雰圍氣",
+   "example": "이 카페는 분위기가 좋아요.",
+   "exampleMeaning": "这家咖啡店氛围很好。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0001",
+   "lang": "fr",
+   "word": "la maison",
+   "meaning": "房子、家",
+   "pos": "名",
+   "gender": "f",
+   "example": "La maison est grande.",
+   "exampleMeaning": "房子很大。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0002",
+   "lang": "fr",
+   "word": "le livre",
+   "meaning": "书",
+   "pos": "名",
+   "gender": "m",
+   "example": "Je lis un livre.",
+   "exampleMeaning": "我在读一本书。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0003",
+   "lang": "fr",
+   "word": "la fenêtre",
+   "meaning": "窗户",
+   "pos": "名",
+   "gender": "f",
+   "example": "Ouvre la fenêtre, s'il te plaît.",
+   "exampleMeaning": "请把窗户打开。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0004",
+   "lang": "fr",
+   "word": "le matin",
+   "meaning": "早晨",
+   "pos": "名",
+   "gender": "m",
+   "example": "Je bois du café le matin.",
+   "exampleMeaning": "我早上喝咖啡。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0005",
+   "lang": "fr",
+   "word": "la nuit",
+   "meaning": "夜晚",
+   "pos": "名",
+   "gender": "f",
+   "example": "La nuit est calme.",
+   "exampleMeaning": "夜晚很安静。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0006",
+   "lang": "fr",
+   "word": "l'eau",
+   "meaning": "水",
+   "pos": "名",
+   "gender": "f",
+   "example": "Je voudrais de l'eau.",
+   "exampleMeaning": "我想要点水。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0007",
+   "lang": "fr",
+   "word": "le travail",
+   "meaning": "工作",
+   "pos": "名",
+   "gender": "m",
+   "example": "J'ai beaucoup de travail.",
+   "exampleMeaning": "我有很多工作。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0008",
+   "lang": "fr",
+   "word": "la ville",
+   "meaning": "城市",
+   "pos": "名",
+   "gender": "f",
+   "example": "Kyoto est une belle ville.",
+   "exampleMeaning": "京都是一座美丽的城市。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0009",
+   "lang": "fr",
+   "word": "le rêve",
+   "meaning": "梦",
+   "pos": "名",
+   "gender": "m",
+   "example": "J'ai fait un beau rêve.",
+   "exampleMeaning": "我做了一个美梦。",
+   "note": "",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "fr_0010",
+   "lang": "fr",
+   "word": "l'étoile",
+   "meaning": "星星",
+   "pos": "名",
+   "gender": "f",
+   "example": "Regarde les étoiles !",
+   "exampleMeaning": "看星星！",
+   "note": "",
+   "added": "2026-12-04"
+  }
+ ]
+}
