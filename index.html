@@ -160,12 +160,12 @@ function render(d){
 
   const k=d.language_tracker.korean;
   h+='<div class="sec" onclick="event.stopPropagation();tog(this)"><div class="sec-h"><span class="t">🇰🇷 韩语</span><span class="sub">'+k.streak_days+'天🔥 '+k.vocab_count+'词</span><span class="arr">▶</span></div><div class="sec-b">';
-  h+='<div class="trow"><span>目标</span><span class="v">'+k.target+'</span></div><div class="trow"><span>报名</span><span class="v" style="color:'+(k.registered?'var(--sage)':'var(--coral)')+';">'+(k.registered?'✅ 已报名':k.registration_window)+'</span></div><div class="trow"><span>每日</span><span class="v">'+k.daily_minutes_current+'分钟</span></div><div class="trow"><span>词汇</span><span class="v">'+k.vocab_count+'</span></div><div class="trow"><span>连续</span><span class="v">'+k.streak_days+'天🔥</span></div>';
+  h+='<div class="trow"><span>目标</span><span class="v">'+k.target+'</span></div><div class="trow"><span>报名</span><span class="v" style="color:'+(k.registered?'var(--sage)':'var(--coral)')+';">'+(k.registered?'✅ 已报名':k.registration_window)+'</span></div><div class="trow"><span>每日</span><span class="v">'+(k.daily_words?k.daily_words+'个新词':k.daily_minutes_current+'分钟')+'</span></div><div class="trow"><span>词汇</span><span class="v">'+k.vocab_count+'</span></div><div class="trow"><span>连续</span><span class="v">'+k.streak_days+'天🔥</span></div>';
   k.milestones.forEach(m=>{h+='<div class="ms '+(m.done?'done':'')+'"><div class="dot"></div><span>'+m.label+'</span></div>';});h+='</div></div>';
 
   const f=d.language_tracker.french;
   if(f){h+='<div class="sec" onclick="event.stopPropagation();tog(this)"><div class="sec-h"><span class="t">🇫🇷 法语</span><span class="sub">'+f.streak_days+'天🔥 '+f.vocab_count+'词</span><span class="arr">▶</span></div><div class="sec-b">';
-  h+='<div class="trow"><span>目标</span><span class="v">'+f.target+'</span></div><div class="trow"><span>词汇</span><span class="v">'+f.vocab_count+'</span></div><div class="trow"><span>连续</span><span class="v">'+f.streak_days+'天🔥</span></div>';
+  h+='<div class="trow"><span>目标</span><span class="v">'+f.target+'</span></div>'+(f.daily_words?'<div class="trow"><span>每日</span><span class="v">'+f.daily_words+'个新词</span></div>':'')+'<div class="trow"><span>词汇</span><span class="v">'+f.vocab_count+'</span></div><div class="trow"><span>连续</span><span class="v">'+f.streak_days+'天🔥</span></div>';
   (f.milestones||[]).forEach(m=>{h+='<div class="ms '+(m.done?'done':'')+'"><div class="dot"></div><span>'+m.label+'</span></div>';});h+='</div></div>';}
 
   [['jlpt','🇯🇵 JLPT'],['ielts','🇬🇧 雅思']].forEach(([key,lab])=>{const ie=d.language_tracker[key];if(!ie)return;

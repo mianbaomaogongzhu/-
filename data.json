@@ -298,7 +298,8 @@
           "label": "累计1000词",
           "done": false
         }
-      ]
+      ],
+      "daily_words": 10
     },
     "french": {
       "target": "每日打卡（跟着法语课）",
@@ -321,7 +322,8 @@
           "label": "累计1000词",
           "done": false
         }
-      ]
+      ],
+      "daily_words": 10
     },
     "jlpt": {
       "target": "N1（2027年7月）",
