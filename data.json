@@ -67,6 +67,13 @@
         "done": false,
         "recurring": false,
         "date": "2026-12-05"
+      },
+      {
+        "id": "dt20261206a",
+        "text": "14:00 茶道資料館看展（写报告用，预约号 dVeeX2FHx）",
+        "done": false,
+        "recurring": false,
+        "date": "2026-12-06"
       }
     ]
   },
