@@ -53,6 +53,20 @@
         "text": "韩语背词10-15分钟",
         "done": false,
         "recurring": true
+      },
+      {
+        "id": "dt20261204a",
+        "text": "确认招聘会的Peatix预约",
+        "done": false,
+        "recurring": false,
+        "date": "2026-12-04"
+      },
+      {
+        "id": "dt20261205a",
+        "text": "去招聘会（京都艺术中心 12:00–19:00），逛四个摊位就回家",
+        "done": false,
+        "recurring": false,
+        "date": "2026-12-05"
       }
     ]
   },
@@ -66,44 +80,110 @@
       "status": "active",
       "tasks": [
         {
-          "id": "w1t1",
-          "text": "12/5–6 招聘会：逛四个摊位（艺术文化协会 · 两足院 · HOSOO · 中村藤吉）",
+          "id": "w1s1",
+          "text": "🎨 招聘会｜确认Peatix预约（没约上就现在约）",
           "done": false,
           "urgent": true
         },
         {
-          "id": "w1t2",
-          "text": "确认在留卡背面有资格外活动许可",
+          "id": "w1s2",
+          "text": "🎨 招聘会｜30秒日语自我介绍念三遍",
           "done": false
         },
         {
-          "id": "w1t3",
-          "text": "日语履历书写好一版（打工、实习通用）",
+          "id": "w1s3",
+          "text": "🎨 招聘会｜12/5 逛四个摊位：艺术文化协会 → 两足院 → HOSOO → 中村藤吉",
+          "done": false,
+          "urgent": true
+        },
+        {
+          "id": "w1s4",
+          "text": "🎨 招聘会｜回家后把拿到的资料拍照发给小苏",
           "done": false
         },
         {
-          "id": "w1t4",
-          "text": "投1–2份兼职（iDA奢牌中文通译 / 中村藤吉 / 美术馆）",
+          "id": "w1s5",
+          "text": "🪪 许可｜翻在留卡背面，看有没有资格外活动许可的章",
           "done": false
         },
         {
-          "id": "w1t5",
-          "text": "12/22 GMO Zoom面谈",
+          "id": "w1s6",
+          "text": "📝 履历书｜下载一份履历书模板",
           "done": false
         },
         {
-          "id": "w1t6",
-          "text": "决定要不要投BCG春季实习",
+          "id": "w1s7",
+          "text": "📝 履历书｜填基本信息和学历",
           "done": false
         },
         {
-          "id": "w1t7",
-          "text": "履历素材库：做过的事整理成一页（teamLab · ゼミ发表 · 面包国世界观…）",
+          "id": "w1s8",
+          "text": "📝 履历书｜资格栏写上 TOEFL iBT 90",
           "done": false
         },
         {
-          "id": "w1t8",
-          "text": "MOS Excel：买对策书 + 找京都的随时考场",
+          "id": "w1s9",
+          "text": "📝 履历书｜自己PR写200字（烂烂的也行）",
+          "done": false
+        },
+        {
+          "id": "w1s10",
+          "text": "📝 履历书｜丢给小苏改",
+          "done": false
+        },
+        {
+          "id": "w1s11",
+          "text": "💎 兼职｜注册iDA",
+          "done": false
+        },
+        {
+          "id": "w1s12",
+          "text": "💎 兼职｜预约iDA顾问面谈（说会中日英、春假能多排班）",
+          "done": false
+        },
+        {
+          "id": "w1s13",
+          "text": "💎 兼职｜看中村藤吉和美术馆的招聘页，挑一个投",
+          "done": false
+        },
+        {
+          "id": "w1s14",
+          "text": "💼 GMO｜12/21 试一下Zoom能不能进、想好自我介绍",
+          "done": false
+        },
+        {
+          "id": "w1s15",
+          "text": "💼 GMO｜12/22 17:00 Zoom",
+          "done": false
+        },
+        {
+          "id": "w1s16",
+          "text": "🗼 BCG｜下载指定的エントリーシート，只看题目",
+          "done": false
+        },
+        {
+          "id": "w1s17",
+          "text": "🗼 BCG｜12月底前决定投不投",
+          "done": false
+        },
+        {
+          "id": "w1s18",
+          "text": "📁 素材库｜把做过的事一条一行列出来（teamLab · ゼミ发表 · 面包国 · 小说…）",
+          "done": false
+        },
+        {
+          "id": "w1s19",
+          "text": "📁 素材库｜每条补一句：做了什么、结果怎样",
+          "done": false
+        },
+        {
+          "id": "w1s20",
+          "text": "📊 MOS｜搜京都的随时考场，记下最近的一家",
+          "done": false
+        },
+        {
+          "id": "w1s21",
+          "text": "📊 MOS｜买一本Excel 365对策书",
           "done": false
         }
       ]
