@@ -50,7 +50,7 @@
     "tasks": [
       {
         "id": "dt1",
-        "text": "韩语背词10-15分钟",
+        "text": "韩语背10个新词（状态差保底5个）",
         "done": false,
         "recurring": true
       },
