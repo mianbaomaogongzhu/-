@@ -2,7 +2,7 @@
   "meta": {
     "owner": "可颂喵公主 星星",
     "created": "2026-06-12",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-05",
     "updated_by": "小苏",
     "current_period": "2026年冬 · 12月–3月作战计划"
   },
@@ -46,7 +46,7 @@
     }
   ],
   "daily_tasks": {
-    "date": "2026-06-13",
+    "date": "2026-12-05",
     "tasks": [
       {
         "id": "dt1",
@@ -65,13 +65,6 @@
         "text": "英语过100个词：认识的直接划走，忘了的挑出来（状态差保底20个）",
         "done": false,
         "recurring": true
-      },
-      {
-        "id": "dt20261204a",
-        "text": "确认招聘会的Peatix预约",
-        "done": true,
-        "recurring": false,
-        "date": "2026-12-04"
       },
       {
         "id": "dt20261205a",
@@ -285,8 +278,8 @@
       "registration_window": "暂不考试",
       "registered": false,
       "daily_minutes_current": 15,
-      "vocab_count": 10,
-      "streak_days": 1,
+      "vocab_count": 20,
+      "streak_days": 2,
       "milestones": [
         {
           "label": "重新开始每日背词",
@@ -309,8 +302,8 @@
     },
     "french": {
       "target": "每日打卡（跟着法语课）",
-      "vocab_count": 10,
-      "streak_days": 1,
+      "vocab_count": 20,
+      "streak_days": 2,
       "milestones": [
         {
           "label": "开始每日背词",
