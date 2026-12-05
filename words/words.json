@@ -1,11 +1,11 @@
 {
  "meta": {
   "owner": "星星",
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-05",
   "updated_by": "小苏",
   "next_id": {
-   "ko": 21,
-   "fr": 11
+   "ko": 31,
+   "fr": 21
   }
  },
  "words": [
@@ -248,6 +248,236 @@
    "exampleMeaning": "发现了一家不错的咖啡店。",
    "note": "TXT《5시 53분의 하늘에서 발견한 너와 나 (Blue Hour)》",
    "added": "2026-12-04"
+  },
+  {
+   "id": "ko_0021",
+   "lang": "ko",
+   "word": "계속",
+   "meaning": "一直、继续",
+   "pos": "副",
+   "hanja": "繼續",
+   "example": "비가 계속 와요.",
+   "exampleMeaning": "雨一直在下。",
+   "note": "TXT《Angel Bite》",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0022",
+   "lang": "ko",
+   "word": "보고 싶다",
+   "meaning": "想念、想见",
+   "pos": "惯用语",
+   "hanja": "",
+   "example": "친구가 너무 보고 싶어요.",
+   "exampleMeaning": "好想见朋友。",
+   "note": "TXT《Angel Bite》。보다(看)+-고 싶다(想)",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0023",
+   "lang": "ko",
+   "word": "같이",
+   "meaning": "一起",
+   "pos": "副",
+   "hanja": "",
+   "example": "같이 밥 먹어요.",
+   "exampleMeaning": "一起吃饭吧。",
+   "note": "TXT《Angel Bite》。읽音 [가치]",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0024",
+   "lang": "ko",
+   "word": "망하다",
+   "meaning": "完蛋、搞砸",
+   "pos": "动",
+   "hanja": "亡",
+   "example": "시험을 망했어요.",
+   "exampleMeaning": "考试考砸了。",
+   "note": "TXT《Angel Bite》",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0025",
+   "lang": "ko",
+   "word": "손발",
+   "meaning": "手脚",
+   "pos": "名",
+   "hanja": "",
+   "example": "추워서 손발이 차가워요.",
+   "exampleMeaning": "太冷了手脚冰凉。",
+   "note": "TXT《Angel Bite》。손 手 + 발 脚",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0026",
+   "lang": "ko",
+   "word": "묶이다",
+   "meaning": "被绑住、被束缚",
+   "pos": "动",
+   "hanja": "",
+   "example": "일에 묶여서 못 가요.",
+   "exampleMeaning": "被工作绊住了去不了。",
+   "note": "TXT《Angel Bite》。묶다(绑)的被动形",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0027",
+   "lang": "ko",
+   "word": "돈",
+   "meaning": "钱",
+   "pos": "名",
+   "hanja": "",
+   "example": "지금 돈이 없어요.",
+   "exampleMeaning": "现在没钱。",
+   "note": "TXT《Angel Bite》",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0028",
+   "lang": "ko",
+   "word": "필요하다",
+   "meaning": "需要",
+   "pos": "形",
+   "hanja": "必要",
+   "example": "우산이 필요해요.",
+   "exampleMeaning": "需要雨伞。",
+   "note": "TXT《Angel Bite》",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0029",
+   "lang": "ko",
+   "word": "미래",
+   "meaning": "未来",
+   "pos": "名",
+   "hanja": "未來",
+   "example": "미래가 궁금해요.",
+   "exampleMeaning": "好奇未来会怎样。",
+   "note": "TXT《Angel Bite》",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0030",
+   "lang": "ko",
+   "word": "쳇바퀴",
+   "meaning": "（仓鼠）滚轮",
+   "pos": "名",
+   "hanja": "",
+   "example": "매일 쳇바퀴 같은 생활이에요.",
+   "exampleMeaning": "每天都像在滚轮上原地打转。",
+   "note": "TXT《Angel Bite》。比喻日复一日、原地打转的生活",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0011",
+   "lang": "fr",
+   "word": "un / une",
+   "meaning": "一",
+   "pos": "数",
+   "example": "J'ai un chat.",
+   "exampleMeaning": "我有一只猫。",
+   "note": "修饰阴性名词用 une：une pomme",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0012",
+   "lang": "fr",
+   "word": "deux",
+   "meaning": "二",
+   "pos": "数",
+   "example": "J'ai deux livres.",
+   "exampleMeaning": "我有两本书。",
+   "note": "元音前连诵读 [døz]：deux amis",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0013",
+   "lang": "fr",
+   "word": "trois",
+   "meaning": "三",
+   "pos": "数",
+   "example": "Il est trois heures.",
+   "exampleMeaning": "现在三点。",
+   "note": "元音前连诵读 [tʁwɑz]",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0014",
+   "lang": "fr",
+   "word": "quatre",
+   "meaning": "四",
+   "pos": "数",
+   "example": "Nous sommes quatre.",
+   "exampleMeaning": "我们有四个人。",
+   "note": "",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0015",
+   "lang": "fr",
+   "word": "cinq",
+   "meaning": "五",
+   "pos": "数",
+   "example": "J'ai cinq euros.",
+   "exampleMeaning": "我有五欧元。",
+   "note": "单独念时 q 发音 [sɛ̃k]",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0016",
+   "lang": "fr",
+   "word": "six",
+   "meaning": "六",
+   "pos": "数",
+   "example": "Il y a six chaises.",
+   "exampleMeaning": "有六把椅子。",
+   "note": "单独念 [sis]，辅音前 [si]，元音前 [siz]",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0017",
+   "lang": "fr",
+   "word": "sept",
+   "meaning": "七",
+   "pos": "数",
+   "example": "Il y a sept jours dans une semaine.",
+   "exampleMeaning": "一周有七天。",
+   "note": "p 不发音 [sɛt]",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0018",
+   "lang": "fr",
+   "word": "huit",
+   "meaning": "八",
+   "pos": "数",
+   "example": "Je me lève à huit heures.",
+   "exampleMeaning": "我八点起床。",
+   "note": "读 [ɥit]，h 前不连诵、不省音",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0019",
+   "lang": "fr",
+   "word": "neuf",
+   "meaning": "九",
+   "pos": "数",
+   "example": "Il est neuf heures.",
+   "exampleMeaning": "现在九点。",
+   "note": "和 ans、heures 连读时 f 变 [v]：neuf heures [nœvœʁ]。neuf 也有'新的'意思",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fr_0020",
+   "lang": "fr",
+   "word": "dix",
+   "meaning": "十",
+   "pos": "数",
+   "example": "Il y a dix étudiants.",
+   "exampleMeaning": "有十个学生。",
+   "note": "单独念 [dis]，元音前 [diz]，辅音前 [di]",
+   "added": "2026-12-05"
   }
  ]
 }
