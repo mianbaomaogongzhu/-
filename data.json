@@ -82,7 +82,7 @@
       {
         "id": "dt20261206b",
         "text": "15:30 招聘会（京都艺术中心）：COHJU → Twelve → HOSOO → 中村藤吉，逛完就回家",
-        "done": false,
+        "done": true,
         "recurring": false,
         "date": "2026-12-06"
       },
@@ -118,7 +118,7 @@
         {
           "id": "w1s3",
           "text": "🎨 招聘会｜12/6 15:30 逛四个摊位：COHJU → Twelve → HOSOO → 中村藤吉",
-          "done": false,
+          "done": true,
           "urgent": true
         },
         {
