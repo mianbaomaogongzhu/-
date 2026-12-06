@@ -1,11 +1,11 @@
 {
  "meta": {
   "owner": "星星",
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-06",
   "updated_by": "小苏",
   "next_id": {
-   "ko": 31,
-   "fr": 21
+   "ko": 41,
+   "fr": 31
   }
  },
  "words": [
@@ -478,6 +478,244 @@
    "exampleMeaning": "有十个学生。",
    "note": "单独念 [dis]，元音前 [diz]，辅音前 [di]",
    "added": "2026-12-05"
+  },
+  {
+   "id": "ko_0031",
+   "lang": "ko",
+   "word": "감다",
+   "meaning": "闭（眼）",
+   "pos": "动",
+   "hanja": "",
+   "example": "눈을 감아요.",
+   "exampleMeaning": "闭上眼睛。",
+   "note": "범규《Panic》｜常用搭配 눈을 감다；同音的 감다 还有「洗头」的意思",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0032",
+   "lang": "ko",
+   "word": "떠나다",
+   "meaning": "离开、出发",
+   "pos": "动",
+   "hanja": "",
+   "example": "내일 서울로 떠나요.",
+   "exampleMeaning": "明天出发去首尔。",
+   "note": "범규《Panic》",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0033",
+   "lang": "ko",
+   "word": "고요하다",
+   "meaning": "寂静、安静",
+   "pos": "形",
+   "hanja": "",
+   "example": "밤이 고요해요.",
+   "exampleMeaning": "夜晚很安静。",
+   "note": "범규《Panic》",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0034",
+   "lang": "ko",
+   "word": "덩그러니",
+   "meaning": "孤零零地、空荡荡地",
+   "pos": "副",
+   "hanja": "",
+   "example": "방에 의자만 덩그러니 있어요.",
+   "exampleMeaning": "房间里只孤零零地放着一把椅子。",
+   "note": "범규《Panic》",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0035",
+   "lang": "ko",
+   "word": "줍다",
+   "meaning": "捡",
+   "pos": "动",
+   "hanja": "",
+   "example": "공원에서 낙엽을 주워요.",
+   "exampleMeaning": "在公园捡落叶。",
+   "note": "범규《Panic》｜ㅂ不规则：줍다→주워요；주워 담을 수 없다＝收不回来、覆水难收",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0036",
+   "lang": "ko",
+   "word": "흘러가다",
+   "meaning": "流走、流逝",
+   "pos": "动",
+   "hanja": "",
+   "example": "시간이 빨리 흘러가요.",
+   "exampleMeaning": "时间流逝得很快。",
+   "note": "범규《Panic》",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0037",
+   "lang": "ko",
+   "word": "아픔",
+   "meaning": "痛、痛苦",
+   "pos": "名",
+   "hanja": "",
+   "example": "아픔은 지나가요.",
+   "exampleMeaning": "痛苦会过去的。",
+   "note": "범규《Panic》｜由 아프다（疼）变来的名词",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0038",
+   "lang": "ko",
+   "word": "머물다",
+   "meaning": "停留、逗留",
+   "pos": "动",
+   "hanja": "",
+   "example": "이 호텔에 이틀 머물러요.",
+   "exampleMeaning": "在这家酒店住两天。",
+   "note": "범규《Panic》｜머무르다 的缩略形，해요体用 머물러요",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0039",
+   "lang": "ko",
+   "word": "멍들다",
+   "meaning": "淤青",
+   "pos": "动",
+   "hanja": "",
+   "example": "넘어지면 멍이 들어요.",
+   "exampleMeaning": "摔倒的话会淤青。",
+   "note": "범규《Panic》｜멍＝淤青；멍든 마음＝受了伤的心",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0040",
+   "lang": "ko",
+   "word": "헤치다",
+   "meaning": "拨开、克服着穿过",
+   "pos": "动",
+   "hanja": "",
+   "example": "어려움을 헤치고 나아가요.",
+   "exampleMeaning": "克服困难向前走。",
+   "note": "범규《Panic》｜헤쳐 가다＝披荆斩棘地走过去",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0021",
+   "lang": "fr",
+   "word": "le café",
+   "meaning": "咖啡；咖啡馆",
+   "pos": "名",
+   "example": "Je bois un café le matin.",
+   "exampleMeaning": "我早上喝一杯咖啡。",
+   "note": "也可以指咖啡馆",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0022",
+   "lang": "fr",
+   "word": "le thé",
+   "meaning": "茶",
+   "pos": "名",
+   "example": "Je voudrais un thé, s'il vous plaît.",
+   "exampleMeaning": "请给我一杯茶。",
+   "note": "Je voudrais＝我想要（点单万能句）",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0023",
+   "lang": "fr",
+   "word": "le lait",
+   "meaning": "牛奶",
+   "pos": "名",
+   "example": "Un café au lait, s'il vous plaît.",
+   "exampleMeaning": "请给我一杯牛奶咖啡。",
+   "note": "café au lait＝牛奶咖啡",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0024",
+   "lang": "fr",
+   "word": "le sucre",
+   "meaning": "糖",
+   "pos": "名",
+   "example": "Tu prends du sucre ?",
+   "exampleMeaning": "你加糖吗？",
+   "note": "",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0025",
+   "lang": "fr",
+   "word": "la tasse",
+   "meaning": "杯子（带把手的）",
+   "pos": "名",
+   "example": "La tasse est chaude.",
+   "exampleMeaning": "杯子很烫。",
+   "note": "",
+   "gender": "f",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0026",
+   "lang": "fr",
+   "word": "le croissant",
+   "meaning": "可颂",
+   "pos": "名",
+   "example": "Le croissant est délicieux.",
+   "exampleMeaning": "可颂很好吃。",
+   "note": "可颂喵公主的可颂🥐",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0027",
+   "lang": "fr",
+   "word": "l'addition",
+   "meaning": "账单",
+   "pos": "名",
+   "example": "L'addition, s'il vous plaît.",
+   "exampleMeaning": "请结账。",
+   "note": "l' 开头，阴性",
+   "gender": "f",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0028",
+   "lang": "fr",
+   "word": "le serveur",
+   "meaning": "服务员",
+   "pos": "名",
+   "example": "Le serveur est gentil.",
+   "exampleMeaning": "服务员很亲切。",
+   "note": "女服务员是 la serveuse",
+   "gender": "m",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0029",
+   "lang": "fr",
+   "word": "commander",
+   "meaning": "点单、订购",
+   "pos": "动",
+   "example": "Je commande un thé.",
+   "exampleMeaning": "我点一杯茶。",
+   "note": "规则 -er 动词：je commande / tu commandes / il commande",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "fr_0030",
+   "lang": "fr",
+   "word": "à emporter",
+   "meaning": "外带",
+   "pos": "惯用语",
+   "example": "C'est à emporter.",
+   "exampleMeaning": "这是外带的。",
+   "note": "堂食是 sur place",
+   "added": "2026-12-06"
   }
  ]
 }
