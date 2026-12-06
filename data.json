@@ -52,30 +52,30 @@
     }
   ],
   "daily_tasks": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "tasks": [
       {
         "id": "dt1",
         "text": "韩语背10个新词（状态差保底5个）",
-        "done": true,
+        "done": false,
         "recurring": true
       },
       {
         "id": "dt2",
         "text": "法语背10个新词（状态差保底5个）",
-        "done": true,
+        "done": false,
         "recurring": true
       },
       {
         "id": "dt3",
         "text": "英语过100个词：认识的直接划走，忘了的挑出来（状态差保底20个）",
-        "done": true,
+        "done": false,
         "recurring": true
       },
       {
         "id": "dt20261206a",
         "text": "14:00 茶道資料館看展（写报告用，预约号 dVeeX2FHx）",
-        "done": false,
+        "done": true,
         "recurring": false,
         "date": "2026-12-06"
       },
