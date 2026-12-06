@@ -2,7 +2,7 @@
   "meta": {
     "owner": "可颂喵公主 星星",
     "created": "2026-06-12",
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "updated_by": "小苏",
     "current_period": "2026年冬 · 12月–3月作战计划"
   },
@@ -79,6 +79,13 @@
         "done": false,
         "recurring": false,
         "date": "2026-12-06"
+      },
+      {
+        "id": "dt20261212a",
+        "text": "📝 交博物館経営論报告（茶道資料館视察，纸质，上课时交）",
+        "done": false,
+        "recurring": false,
+        "date": "2026-12-12"
       }
     ]
   },
@@ -197,6 +204,12 @@
           "id": "w1s21",
           "text": "📊 MOS｜买一本Excel 365对策书",
           "done": false
+        },
+        {
+          "id": "w1s22",
+          "text": "🍵 报告｜写《茶道資料館のミュージアムマネージメントを視察して》，打印好，12/12交",
+          "done": false,
+          "urgent": true
         }
       ]
     },
