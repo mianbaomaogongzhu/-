@@ -1,10 +1,10 @@
 {
  "meta": {
   "owner": "星星",
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-08",
   "updated_by": "小苏",
   "next_id": {
-   "ko": 41,
+   "ko": 51,
    "fr": 31
   }
  },
@@ -716,6 +716,126 @@
    "exampleMeaning": "这是外带的。",
    "note": "堂食是 sur place",
    "added": "2026-12-06"
+  },
+  {
+   "id": "ko_0041",
+   "lang": "ko",
+   "word": "우산",
+   "meaning": "雨伞",
+   "pos": "名",
+   "hanja": "雨傘",
+   "example": "우산 있어요?",
+   "exampleMeaning": "有伞吗？",
+   "note": "釜山旅行用",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0042",
+   "lang": "ko",
+   "word": "비",
+   "meaning": "雨",
+   "pos": "名",
+   "hanja": "",
+   "example": "오늘 비가 와요.",
+   "exampleMeaning": "今天下雨。",
+   "note": "釜山旅行用｜비가 오다＝下雨",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0043",
+   "lang": "ko",
+   "word": "바다",
+   "meaning": "海",
+   "pos": "名",
+   "hanja": "",
+   "example": "바다가 정말 예뻐요.",
+   "exampleMeaning": "大海真漂亮。",
+   "note": "釜山旅行用",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0044",
+   "lang": "ko",
+   "word": "지하철",
+   "meaning": "地铁",
+   "pos": "名",
+   "hanja": "地下鐵",
+   "example": "지하철로 가요.",
+   "exampleMeaning": "坐地铁去。",
+   "note": "釜山旅行用",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0045",
+   "lang": "ko",
+   "word": "얼마예요",
+   "meaning": "多少钱",
+   "pos": "惯用语",
+   "hanja": "",
+   "example": "이거 얼마예요?",
+   "exampleMeaning": "这个多少钱？",
+   "note": "釜山旅行用｜얼마＝多少",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0046",
+   "lang": "ko",
+   "word": "주세요",
+   "meaning": "请给我",
+   "pos": "惯用语",
+   "hanja": "",
+   "example": "물 주세요.",
+   "exampleMeaning": "请给我水。",
+   "note": "釜山旅行用｜名词＋주세요＝请给我…",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0047",
+   "lang": "ko",
+   "word": "화장실",
+   "meaning": "洗手间",
+   "pos": "名",
+   "hanja": "化粧室",
+   "example": "화장실이 어디예요?",
+   "exampleMeaning": "洗手间在哪里？",
+   "note": "釜山旅行用｜韩语里就是一般的洗手间",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0048",
+   "lang": "ko",
+   "word": "영수증",
+   "meaning": "小票、收据",
+   "pos": "名",
+   "hanja": "領收證",
+   "example": "영수증 주세요.",
+   "exampleMeaning": "请给我小票。",
+   "note": "釜山旅行用｜记账用🧾",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0049",
+   "lang": "ko",
+   "word": "맛있다",
+   "meaning": "好吃",
+   "pos": "形",
+   "hanja": "",
+   "example": "정말 맛있어요.",
+   "exampleMeaning": "真好吃。",
+   "note": "釜山旅行用",
+   "added": "2026-12-08"
+  },
+  {
+   "id": "ko_0050",
+   "lang": "ko",
+   "word": "춥다",
+   "meaning": "冷",
+   "pos": "形",
+   "hanja": "",
+   "example": "오늘 너무 추워요.",
+   "exampleMeaning": "今天太冷了。",
+   "note": "釜山旅行用｜ㅂ不规则：춥다→추워요",
+   "added": "2026-12-08"
   }
  ]
 }
