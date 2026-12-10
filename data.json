@@ -2,7 +2,7 @@
   "meta": {
     "owner": "可颂喵公主 星星",
     "created": "2026-06-12",
-    "last_updated": "2026-12-06",
+    "last_updated": "2026-12-10",
     "updated_by": "小苏",
     "current_period": "2026年冬 · 12月–3月作战计划"
   },
@@ -298,7 +298,7 @@
       "registered": false,
       "daily_minutes_current": 15,
       "vocab_count": 30,
-      "streak_days": 3,
+      "streak_days": 0,
       "milestones": [
         {
           "label": "重新开始每日背词",
@@ -322,7 +322,7 @@
     "french": {
       "target": "每日打卡（跟着法语课）",
       "vocab_count": 30,
-      "streak_days": 3,
+      "streak_days": 0,
       "milestones": [
         {
           "label": "开始每日背词",
