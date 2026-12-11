@@ -1,11 +1,11 @@
 {
  "meta": {
   "owner": "星星",
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-11",
   "updated_by": "小苏",
   "next_id": {
    "ko": 51,
-   "fr": 31
+   "fr": 49
   }
  },
  "words": [
@@ -836,6 +836,215 @@
    "exampleMeaning": "今天太冷了。",
    "note": "釜山旅行用｜ㅂ不规则：춥다→추워요",
    "added": "2026-12-08"
+  },
+  {
+   "id": "fr_0031",
+   "lang": "fr",
+   "word": "le verre",
+   "meaning": "杯子（玻璃杯）",
+   "pos": "名",
+   "gender": "m",
+   "example": "Le verre est sur la table.",
+   "exampleMeaning": "杯子在桌子上。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0032",
+   "lang": "fr",
+   "word": "l'assiette",
+   "meaning": "盘子",
+   "pos": "名",
+   "gender": "f",
+   "example": "L'assiette est blanche.",
+   "exampleMeaning": "盘子是白色的。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0033",
+   "lang": "fr",
+   "word": "les baguettes",
+   "meaning": "筷子",
+   "pos": "名",
+   "gender": "f",
+   "example": "Je mange avec des baguettes.",
+   "exampleMeaning": "我用筷子吃饭。",
+   "note": "复数 des baguettes 是筷子；单数 la baguette 是法棍面包",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0034",
+   "lang": "fr",
+   "word": "la chaise",
+   "meaning": "椅子",
+   "pos": "名",
+   "gender": "f",
+   "example": "La chaise est petite.",
+   "exampleMeaning": "椅子很小。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0035",
+   "lang": "fr",
+   "word": "le canapé",
+   "meaning": "沙发",
+   "pos": "名",
+   "gender": "m",
+   "example": "Le canapé est confortable.",
+   "exampleMeaning": "沙发很舒服。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0036",
+   "lang": "fr",
+   "word": "le tapis",
+   "meaning": "地毯",
+   "pos": "名",
+   "gender": "m",
+   "example": "Le tapis est rouge.",
+   "exampleMeaning": "地毯是红色的。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0037",
+   "lang": "fr",
+   "word": "le bureau",
+   "meaning": "书桌；办公室",
+   "pos": "名",
+   "gender": "m",
+   "example": "Mon bureau est grand.",
+   "exampleMeaning": "我的书桌很大。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0038",
+   "lang": "fr",
+   "word": "la lampe",
+   "meaning": "台灯",
+   "pos": "名",
+   "gender": "f",
+   "example": "La lampe est jolie.",
+   "exampleMeaning": "这盏台灯很好看。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0039",
+   "lang": "fr",
+   "word": "la bibliothèque",
+   "meaning": "书架；图书馆",
+   "pos": "名",
+   "gender": "f",
+   "example": "La bibliothèque est pleine de livres.",
+   "exampleMeaning": "书架上全是书。",
+   "note": "课本里是书架的意思，也可以指图书馆",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0040",
+   "lang": "fr",
+   "word": "les rideaux",
+   "meaning": "窗帘",
+   "pos": "名",
+   "gender": "m",
+   "example": "Les rideaux sont verts.",
+   "exampleMeaning": "窗帘是绿色的。",
+   "note": "单数是 le rideau",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0041",
+   "lang": "fr",
+   "word": "la théière",
+   "meaning": "茶壶",
+   "pos": "名",
+   "gender": "f",
+   "example": "Je voudrais une théière japonaise.",
+   "exampleMeaning": "我想要一个日本茶壶。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0042",
+   "lang": "fr",
+   "word": "acheter",
+   "meaning": "买",
+   "pos": "动",
+   "example": "Je voudrais acheter une tasse.",
+   "exampleMeaning": "我想买一个杯子。",
+   "note": "变位：j'achète / tu achètes / il achète（e 变 è）",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0043",
+   "lang": "fr",
+   "word": "coûter",
+   "meaning": "值（多少钱）",
+   "pos": "动",
+   "example": "Ça coûte combien ?",
+   "exampleMeaning": "这个多少钱？",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0044",
+   "lang": "fr",
+   "word": "cher / chère",
+   "meaning": "贵的",
+   "pos": "形",
+   "example": "C'est trop cher pour moi.",
+   "exampleMeaning": "这对我来说太贵了。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0045",
+   "lang": "fr",
+   "word": "trop",
+   "meaning": "太，过于",
+   "pos": "副",
+   "example": "Elle est trop chère.",
+   "exampleMeaning": "它太贵了。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0046",
+   "lang": "fr",
+   "word": "joli / jolie",
+   "meaning": "漂亮的，好看的",
+   "pos": "形",
+   "example": "Celle-ci est plus jolie.",
+   "exampleMeaning": "这个更好看。",
+   "note": "",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0047",
+   "lang": "fr",
+   "word": "je voudrais",
+   "meaning": "我想要（委婉）",
+   "pos": "惯用语",
+   "example": "Je voudrais un café.",
+   "exampleMeaning": "我想要一杯咖啡。",
+   "note": "vouloir 的条件式，比 je veux 更礼貌",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "fr_0048",
+   "lang": "fr",
+   "word": "trouver",
+   "meaning": "找到；觉得",
+   "pos": "动",
+   "example": "Je trouve ça joli.",
+   "exampleMeaning": "我觉得这个好看。",
+   "note": "je trouve 放在句尾＝我觉得",
+   "added": "2026-12-11"
   }
  ]
 }
