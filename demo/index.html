@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EEF6">
+<title>星星的小面板 · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FCF8FB; --milk:#FFFFFF; --blush:#F3C6D6; --rose:#AD5A7C; --rose-soft:#F9E3EB;
+  --ink:#5B3A4A; --ink2:#9A7C8A; --sky:#CFE1F4; --sky-soft:#EAF2FB; --sky-ink:#4D6A8C;
+  --lilac:#DCD2F2; --lilac-ink:#6A5A99; --halo:#D8B76B; --halo-soft:#FBF4E2; --halo-ink:#8E7430;
+  --ui:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  --zh-serif:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --ko:"Gowun Batang","Apple SD Gothic Neo","Noto Serif KR",serif;
+  --fr:"Cormorant Garamond","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ui);color:var(--ink);line-height:1.6;min-height:100vh;min-height:100dvh;
+  background:
+    radial-gradient(60% 28% at 15% 8%,#fff 0,transparent 70%),
+    radial-gradient(50% 22% at 88% 18%,#fff 0,transparent 70%),
+    linear-gradient(180deg,#E3EDFA 0,#F6EEF6 38%,#FBE9F0 100%) fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 标题 */
+.title{text-align:center;padding:14px 0 20px}
+.title .demo{display:inline-block;font-size:10.5px;letter-spacing:.18em;color:var(--halo-ink);border:1px solid var(--halo);border-radius:999px;padding:1px 10px;margin-bottom:10px;background:rgba(255,255,255,.6)}
+.title h1{font-family:var(--zh-serif);font-weight:600;font-size:26px;letter-spacing:.12em}
+.title .date{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.title .date b{font-family:var(--fr);font-weight:600;font-size:19px;color:var(--rose);letter-spacing:.02em}
+
+/* 小节 */
+.sec{margin-top:22px}
+.sec>h2{font-family:var(--zh-serif);font-weight:600;font-size:16px;letter-spacing:.1em;display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
+.sec>h2 small{font-family:var(--ui);font-weight:400;font-size:11.5px;letter-spacing:0;color:var(--ink2)}
+.sec>h2 .tag{margin-left:auto;font-family:var(--ui);font-weight:400;font-size:10.5px;letter-spacing:.1em;color:var(--halo-ink);border:1px solid var(--halo);border-radius:999px;padding:0 8px;background:rgba(255,255,255,.6)}
+.card{background:var(--milk);border-radius:22px;box-shadow:0 18px 40px -26px rgba(173,90,124,.5)}
+.empty{font-size:13px;color:var(--ink2);text-align:center;padding:18px 12px}
+
+/* 倒计时 */
+.cd{padding:4px 16px}
+.cd .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #F4E9EF}
+.cd .row:first-child{border-top:0}
+.cd .e{font-size:19px;width:26px;text-align:center;flex-shrink:0}
+.cd .t{flex:1;min-width:0}
+.cd .l{font-size:14px;line-height:1.4}
+.cd .n{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.cd .d{text-align:right;flex-shrink:0;min-width:52px;color:var(--ink2);font-size:11.5px;line-height:1.1}
+.cd .d b{display:block;font-family:var(--fr);font-weight:600;font-size:30px;color:var(--ink);line-height:1}
+.cd .row.near .d b{color:var(--rose)}
+.cd .row.now .d b{font-family:var(--zh-serif);font-size:17px;color:var(--rose);padding:6px 0}
+.more{display:block;width:100%;text-align:center;font-size:12px;color:var(--rose);padding:9px 0 11px;border-top:1px solid #F4E9EF}
+
+/* 单词本 */
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deck{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 12px 16px;background:var(--milk);border-radius:999px 999px 24px 24px;position:relative;box-shadow:0 18px 40px -24px rgba(173,90,124,.5);min-height:228px}
+.deck::before{content:"";position:absolute;inset:6px;border:1px solid var(--halo);border-radius:inherit;opacity:.5;pointer-events:none}
+.deck:active{transform:scale(.985)}
+.deck .native{font-size:21px;line-height:1.2}
+.deck .native.ko{font-family:var(--ko);font-weight:700}
+.deck .native.fr{font-family:var(--fr);font-weight:600;font-style:italic;font-size:25px}
+.deck .num{font-family:var(--ko);font-weight:700;font-size:44px;line-height:1;margin-top:14px}
+.deck .num small{font-family:var(--ui);font-size:12px;font-weight:400;margin-left:3px;color:var(--ink2)}
+.deck .num.ok{font-size:34px;color:var(--rose);padding:5px 0}
+.deck .state{font-family:var(--zh-serif);font-size:14.5px;margin-top:8px}
+.deck .sub{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.deck .grow{flex:1}
+.deck .foot{font-size:11.5px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.deck .foot b{color:var(--halo-ink);font-weight:600}
+
+/* 要干的事 */
+.pile{padding:4px 16px 6px;margin-bottom:12px}
+.pile h3{font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:6px;padding:12px 0 4px}
+.pile h3 span{font-size:16px}
+.pile h3 i{font-style:normal;font-weight:400;font-size:11.5px;margin-left:auto}
+.item{display:flex;gap:12px;padding:11px 0 12px;border-top:1px solid #F4E9EF;transition:opacity .35s,transform .35s}
+.item:first-of-type{border-top:0}
+.item.gone{opacity:0;transform:translateX(14px)}
+.chk{width:24px;height:24px;border:1.5px solid var(--blush);border-radius:50%;flex-shrink:0;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:700;transition:background .15s,border-color .15s}
+.chk:active{transform:scale(.88)}
+.item.gone .chk{background:var(--rose);border-color:var(--rose);color:#fff}
+.item .body{flex:1;min-width:0}
+.item .text{font-size:15px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{font-size:12px;line-height:1.5;border-radius:10px;padding:3px 9px}
+.chip b{font-weight:600}
+.chip em{font-style:normal;opacity:.75;margin-left:5px}
+.chip.sg{background:var(--sky-soft);color:var(--sky-ink)}
+.chip.dl{background:var(--halo-soft);color:var(--halo-ink)}
+.chip.wait{background:var(--rose-soft);color:var(--rose)}
+.hint{font-size:12px;color:var(--ink2);text-align:center;margin-top:2px;line-height:1.7}
+
+/* 撤回 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;border-radius:999px;padding:9px 8px 9px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -12px rgba(91,58,74,.7);white-space:nowrap}
+.toast button{color:var(--blush);font-weight:600;padding:2px 12px}
+
+footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink2);line-height:1.9}
+footer a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <header class="title">
+    <div class="demo">DEMO</div>
+    <h1>星星的小面板</h1>
+    <p class="date" id="date"></p>
+  </header>
+
+  <section class="sec">
+    <h2>快到的日子</h2>
+    <div class="card cd" id="cd"><p class="empty">读取中…</p></div>
+  </section>
+
+  <section class="sec">
+    <h2>单词本 <small id="wsub"></small></h2>
+    <div class="decks" id="decks"></div>
+    <p class="empty" id="wmsg">读取中…</p>
+  </section>
+
+  <section class="sec">
+    <h2>要干的事 <span class="tag" id="sample" hidden>示例</span></h2>
+    <div id="todo"><p class="empty">读取中…</p></div>
+    <p class="hint">跟小苏随口说一声，就会自己进来 🐷</p>
+  </section>
+
+  <footer>
+    <span id="foot"></span><br>
+    <a href="../">回旧面板</a>
+  </footer>
+</main>
+<div class="toast" id="toast" hidden><span id="toastmsg"></span><button id="undo">撤回</button></div>
+
+<script>
+/* ---------- 地址 ---------- */
+const CFG = (() => {
+  const host = location.hostname, parts = location.pathname.split("/").filter(Boolean);
+  const pages = host.endsWith(".github.io");
+  return { owner: pages ? host.split(".")[0] : "mianbaomaogongzhu", repo: pages && parts[0] ? parts[0] : "-" };
+})();
+const PROGRESS_RAW = `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/words-progress/words/progress.json`;
+const FLOOR = 5, NEW_PER_DAY = 10, REVIEW_CAP = 30, DAY_SHIFT_H = 4;
+const LANGS = { ko:{native:"한국어", zh:"韩语"}, fr:{native:"Français", zh:"法语"} };
+const PILES = [
+  {key:"go",   emoji:"🏃‍♀️", title:"要跑一趟的"},
+  {key:"buy",  emoji:"🛒",   title:"要买的"},
+  {key:"home", emoji:"📱",   title:"在家就能弄的"}
+];
+const WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+
+/* ---------- 日期（全部现算，不存死数字） ---------- */
+const pad = n => String(n).padStart(2,"0");
+const fmt = t => `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+const todayKey = () => fmt(new Date());
+const studyKey = () => fmt(new Date(Date.now() - DAY_SHIFT_H*3600e3));   // 单词本的一天从凌晨4点开始
+const toDate = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (k,n) => { const t = toDate(k); t.setDate(t.getDate()+n); return fmt(t); };
+const diff = (a,b) => { const u = k => { const [y,m,d] = k.split("-").map(Number); return Date.UTC(y,m-1,d); }; return Math.round((u(b)-u(a))/864e5); };
+const md = k => { const t = toDate(k); return `${t.getMonth()+1}/${t.getDate()}`; };
+const monday = k => { const t = toDate(k); return addDays(k, -((t.getDay()+6)%7)); };
+function dayWord(k){
+  const n = diff(todayKey(), k);
+  if (n === 0) return "今天"; if (n === 1) return "明天"; if (n === 2) return "后天";
+  const w = diff(monday(todayKey()), monday(k)) / 7, name = WEEK[toDate(k).getDay()];
+  if (w === 0) return name; if (w === 1) return "下" + name;
+  return md(k);
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const getJSON = async url => { const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+let DATA = null, WORDS = null, PROG = null, TODO = null, showAllCd = false;
+let DONE = store.get("panel.demo.done", []);
+
+/* ---------- 标题 ---------- */
+function renderHead(){
+  const t = new Date();
+  $("date").innerHTML = `<b>${t.getMonth()+1}.${t.getDate()}</b>　${WEEK[t.getDay()]}`;
+}
+
+/* ---------- 快到的日子 ---------- */
+function renderCd(){
+  const box = $("cd");
+  if (!DATA){ box.innerHTML = '<p class="empty">读不到，等一下再打开试试</p>'; return; }
+  const today = todayKey();
+  const list = (DATA.deadlines || []).filter(d => d.date >= today).sort((a,b) => a.date < b.date ? -1 : 1);
+  if (!list.length){ box.innerHTML = '<p class="empty">最近没有要赶的日子 ☁️</p>'; return; }
+  const shown = showAllCd ? list : list.slice(0,3);
+  let h = shown.map(d => {
+    const n = diff(today, d.date);
+    const cls = n === 0 ? "now" : n <= 7 ? "near" : "";
+    const right = n === 0 ? "<b>今天</b>" : `<b>${n}</b>天后`;
+    return `<div class="row ${cls}"><div class="e">${esc(d.emoji || "🎀")}</div><div class="t"><div class="l">${esc(d.label)}</div><div class="n">${md(d.date)} ${WEEK[toDate(d.date).getDay()]}${d.note ? " · " + esc(d.note) : ""}</div></div><div class="d">${right}</div></div>`;
+  }).join("");
+  if (list.length > 3) h += `<button class="more" id="morecd">${showAllCd ? "收起" : "后面还有 " + (list.length-3) + " 个"}</button>`;
+  box.innerHTML = h;
+  const m = $("morecd"); if (m) m.onclick = () => { showAllCd = !showAllCd; renderCd(); };
+}
+
+/* ---------- 单词本 ---------- */
+function streak(lang){
+  const ok = k => { const l = PROG.log && PROG.log[k] && PROG.log[k][lang]; return !!(l && (l.d >= FLOOR || l.c)); };
+  let day = studyKey(), n = 0;
+  if (!ok(day)) day = addDays(day, -1);
+  while (ok(day)){ n++; day = addDays(day, -1); }
+  return n;
+}
+function renderWords(){
+  if (!WORDS || !PROG){ $("decks").innerHTML = ""; $("wmsg").hidden = false; $("wmsg").textContent = "读不到单词本，等一下再打开试试"; return; }
+  $("wmsg").hidden = true;
+  const today = studyKey(), cards = PROG.cards || {};
+  $("decks").innerHTML = Object.keys(LANGS).map(lang => {
+    const list = WORDS.words.filter(w => w.lang === lang);
+    const learned = list.filter(w => cards[w.id]).length;
+    const lg = (PROG.log && PROG.log[today] && PROG.log[today][lang]) || {n:0, r:0, d:0};
+    const due = Math.min(list.filter(w => cards[w.id] && cards[w.id].due <= today).length, Math.max(0, REVIEW_CAP - lg.r));
+    const fresh = Math.min(list.length - learned, Math.max(0, NEW_PER_DAY - lg.n));
+    const left = due + fresh, st = streak(lang);
+    let num, state, sub;
+    if (lg.c || (lg.d > 0 && left === 0)){ num = '<div class="num ok">✓</div>'; state = "今天背完了"; sub = `背了 ${lg.d} 张`; }
+    else if (left === 0){ num = '<div class="num ok">☁︎</div>'; state = "今天没有要背的"; sub = "词库里的都见过了"; }
+    else { num = `<div class="num">${left}<small>张</small></div>`; state = lg.d > 0 ? `已经背了 ${lg.d} 张` : "今天还没背"; sub = `复习 ${due} · 新词 ${fresh}`; }
+    const foot = `已学 <b>${learned}</b> 词` + (st > 0 ? ` · 连续 <b>${st}</b> 天` : "");
+    return `<a class="deck" href="../words/"><div class="native ${lang}">${LANGS[lang].native}</div>${num}<div class="state">${state}</div><div class="sub">${sub}</div><div class="grow"></div><div class="foot">${foot}</div></a>`;
+  }).join("");
+  $("wsub").textContent = "背完这里自己会变";
+}
+
+/* ---------- 要干的事 ---------- */
+function suggestChip(it){
+  const today = todayKey();
+  const s = (it.suggest || []).filter(x => x.date >= today).sort((a,b) => a.date < b.date ? -1 : 1)[0];   // 过了的建议直接跳过，不留痕迹
+  if (!s) return (it.suggest && it.suggest.length) ? '<span class="chip wait">等小苏重新排一下</span>' : "";
+  const day = dayWord(s.date), date = /\//.test(day) ? "" : " " + md(s.date);
+  return `<span class="chip sg">建议 <b>${day}${esc(s.when || "")}</b>${date}${s.why ? "<em>" + esc(s.why) + "</em>" : ""}</span>`;
+}
+function deadlineChip(it){
+  if (!it.deadline) return "";
+  const n = diff(todayKey(), it.deadline);
+  const when = n < 0 ? "" : n === 0 ? "今天" : `还有 ${n} 天`;
+  return `<span class="chip dl"><b>${md(it.deadline)}前</b>${when ? " · " + when : ""}${it.deadline_label ? "<em>" + esc(it.deadline_label) + "</em>" : ""}</span>`;
+}
+function renderTodo(){
+  const box = $("todo");
+  if (!TODO){ box.innerHTML = '<p class="empty">读不到，等一下再打开试试</p>'; return; }
+  $("sample").hidden = !(TODO.meta && TODO.meta.sample);
+  const items = (TODO.items || []).filter(it => !DONE.includes(it.id));
+  if (!items.length){ box.innerHTML = '<div class="card"><p class="empty">现在没有要干的事 ☁️</p></div>'; return; }
+  box.innerHTML = PILES.map(p => {
+    const list = items.filter(it => it.pile === p.key);
+    if (!list.length) return "";
+    return `<div class="card pile"><h3><span>${p.emoji}</span>${p.title}<i>${list.length}</i></h3>` + list.map(it => {
+      const chips = suggestChip(it) + deadlineChip(it);
+      return `<div class="item" data-id="${esc(it.id)}"><button class="chk" aria-label="做完了：${esc(it.text)}">✓</button><div class="body"><div class="text">${esc(it.text)}</div>${chips ? '<div class="chips">' + chips + "</div>" : ""}</div></div>`;
+    }).join("") + "</div>";
+  }).join("");
+}
+let toastTimer = null, lastDone = null;
+$("todo").addEventListener("click", e => {
+  const b = e.target.closest(".chk"); if (!b) return;
+  const row = b.closest(".item"), id = row.dataset.id;
+  row.classList.add("gone");
+  setTimeout(() => {
+    if (!DONE.includes(id)) DONE.push(id);
+    store.set("panel.demo.done", DONE); lastDone = id; renderTodo();
+    const it = (TODO.items || []).find(x => x.id === id);
+    $("toastmsg").textContent = "做完了：" + (it ? it.text : "");
+    $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 5000);
+  }, 320);
+});
+$("undo").onclick = () => {
+  DONE = DONE.filter(x => x !== lastDone); store.set("panel.demo.done", DONE);
+  $("toast").hidden = true; renderTodo();
+};
+
+/* ---------- 启动 ---------- */
+function renderAll(){
+  renderHead(); renderCd(); renderWords(); renderTodo();
+  const t = new Date();
+  $("foot").textContent = `${pad(t.getHours())}:${pad(t.getMinutes())} 刚读过一遍`;
+}
+async function load(){
+  const [d, w, p, t] = await Promise.allSettled([
+    getJSON("../data.json"), getJSON("../words/words.json"), getJSON(PROGRESS_RAW), getJSON("todo.json")
+  ]);
+  DATA = d.status === "fulfilled" ? d.value : DATA;
+  WORDS = w.status === "fulfilled" ? w.value : WORDS;
+  PROG = p.status === "fulfilled" ? p.value : PROG;
+  TODO = t.status === "fulfilled" ? t.value : TODO;
+  renderAll();
+}
+renderHead();
+load();
+// 切回这个页面、或者过了一天，自己重新读一遍
+let lastDay = todayKey();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(() => { if (todayKey() !== lastDay){ lastDay = todayKey(); load(); } }, 60000);
+</script>
+</body>
+</html>
