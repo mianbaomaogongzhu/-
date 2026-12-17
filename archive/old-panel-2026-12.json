@@ -1,0 +1,663 @@
+{
+  "daily_tasks": {
+    "date": "2026-12-06",
+    "tasks": [
+      {
+        "id": "dt1",
+        "text": "韩语背10个新词（状态差保底5个）",
+        "done": true,
+        "recurring": true
+      },
+      {
+        "id": "dt2",
+        "text": "法语背10个新词（状态差保底5个）",
+        "done": true,
+        "recurring": true
+      },
+      {
+        "id": "dt3",
+        "text": "英语过100个词：认识的直接划走，忘了的挑出来（状态差保底20个）",
+        "done": false,
+        "recurring": true
+      },
+      {
+        "id": "dt20261206a",
+        "text": "14:00 茶道資料館看展（写报告用，预约号 dVeeX2FHx）",
+        "done": true,
+        "recurring": false,
+        "date": "2026-12-06"
+      },
+      {
+        "id": "dt20261206b",
+        "text": "15:30 招聘会（京都艺术中心）：COHJU → Twelve → HOSOO → 中村藤吉，逛完就回家",
+        "done": true,
+        "recurring": false,
+        "date": "2026-12-06"
+      },
+      {
+        "id": "dt20261212a",
+        "text": "📝 交博物館経営論报告（茶道資料館视察，纸质，上课时交）",
+        "done": false,
+        "recurring": false,
+        "date": "2026-12-12"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "w1",
+      "title": "起步月 🌱",
+      "date_range": "12/4 – 12/31",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-31",
+      "status": "active",
+      "tasks": [
+        {
+          "id": "w1s1",
+          "text": "🎨 招聘会｜确认Peatix预约（没约上就现在约）",
+          "done": true,
+          "urgent": true
+        },
+        {
+          "id": "w1s2",
+          "text": "🎨 招聘会｜30秒日语自我介绍念三遍",
+          "done": false
+        },
+        {
+          "id": "w1s3",
+          "text": "🎨 招聘会｜12/6 15:30 逛四个摊位：COHJU → Twelve → HOSOO → 中村藤吉",
+          "done": true,
+          "urgent": true
+        },
+        {
+          "id": "w1s4",
+          "text": "🎨 招聘会｜回家后把拿到的资料拍照发给小苏",
+          "done": false
+        },
+        {
+          "id": "w1s5",
+          "text": "🪪 许可｜翻在留卡背面，看有没有资格外活动许可的章",
+          "done": true
+        },
+        {
+          "id": "w1s6",
+          "text": "📝 履历书｜下载一份履历书模板",
+          "done": false
+        },
+        {
+          "id": "w1s7",
+          "text": "📝 履历书｜填基本信息和学历",
+          "done": false
+        },
+        {
+          "id": "w1s8",
+          "text": "📝 履历书｜资格栏写上 TOEFL iBT 90",
+          "done": false
+        },
+        {
+          "id": "w1s9",
+          "text": "📝 履历书｜自己PR写200字（烂烂的也行）",
+          "done": false
+        },
+        {
+          "id": "w1s10",
+          "text": "📝 履历书｜丢给小苏改",
+          "done": false
+        },
+        {
+          "id": "w1s11",
+          "text": "💎 兼职｜注册iDA",
+          "done": true
+        },
+        {
+          "id": "w1s12",
+          "text": "💎 兼职｜预约iDA顾问面谈（说会中日英、春假能多排班）",
+          "done": false
+        },
+        {
+          "id": "w1s13",
+          "text": "💎 兼职｜看中村藤吉和美术馆的招聘页，挑一个投",
+          "done": true
+        },
+        {
+          "id": "w1s14",
+          "text": "💼 GMO｜12/21 试一下Zoom能不能进、想好自我介绍",
+          "done": false
+        },
+        {
+          "id": "w1s15",
+          "text": "💼 GMO｜12/22 17:00 Zoom",
+          "done": false
+        },
+        {
+          "id": "w1s16",
+          "text": "🗼 BCG｜下载指定的エントリーシート，只看题目",
+          "done": false
+        },
+        {
+          "id": "w1s17",
+          "text": "🗼 BCG｜12月底前决定投不投",
+          "done": false
+        },
+        {
+          "id": "w1s18",
+          "text": "📁 素材库｜把做过的事一条一行列出来（teamLab · ゼミ发表 · 面包国 · 小说…）",
+          "done": false
+        },
+        {
+          "id": "w1s19",
+          "text": "📁 素材库｜每条补一句：做了什么、结果怎样",
+          "done": false
+        },
+        {
+          "id": "w1s20",
+          "text": "📊 MOS｜搜京都的随时考场，记下最近的一家",
+          "done": false
+        },
+        {
+          "id": "w1s21",
+          "text": "📊 MOS｜买一本Excel 365对策书",
+          "done": false
+        },
+        {
+          "id": "w1s22",
+          "text": "🍵 报告｜写《茶道資料館のミュージアムマネージメントを視察して》，打印好，12/12交",
+          "done": false,
+          "urgent": true
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "title": "死线月 ❄️",
+      "date_range": "1/1 – 1/31",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-31",
+      "status": "upcoming",
+      "tasks": [
+        {
+          "id": "w2t1",
+          "text": "BCG ES 1/14中午前交（决定投的话）",
+          "done": false,
+          "urgent": true
+        },
+        {
+          "id": "w2t2",
+          "text": "BCG网测 1/22–1/31（通过ES的话）",
+          "done": false
+        },
+        {
+          "id": "w2t3",
+          "text": "秋学期期末考试、レポート全部按时交（含ゼミ期末レポート改稿）",
+          "done": false
+        },
+        {
+          "id": "w2t4",
+          "text": "MOS Excel 考试",
+          "done": false
+        },
+        {
+          "id": "w2t5",
+          "text": "问教务：学芸員课程还差哪些科目",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "title": "春假 🌸",
+      "date_range": "2/1 – 3/31",
+      "start_date": "2027-02-01",
+      "end_date": "2027-03-31",
+      "status": "upcoming",
+      "tasks": [
+        {
+          "id": "w3t1",
+          "text": "春假打工 / 短期实习上岗",
+          "done": false
+        },
+        {
+          "id": "w3t2",
+          "text": "关注 ARTISTS' FAIR KYOTO 运营招募（3/5–3/10）",
+          "done": false
+        },
+        {
+          "id": "w3t4",
+          "text": "香港文化管理项目对比表",
+          "done": false
+        },
+        {
+          "id": "w3t5",
+          "text": "JLPT 7月N1：春天开放报名就马上报",
+          "done": false
+        },
+        {
+          "id": "w3t6",
+          "text": "新学期课表进日历",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "career": {
+    "dream_job": "叙事设计 / 世界观策划 / IP企划 → 制作人",
+    "target_city": "上海",
+    "portfolio_tasks": [
+      {
+        "id": "c2",
+        "text": "圣环短篇demo完成",
+        "done": false
+      }
+    ]
+  },
+  "inspiration_parking": [],
+  "archive": [
+    {
+      "period": "2026年夏 · 6月–9月作战计划",
+      "archived_on": "2026-12-04",
+      "phases": [
+        {
+          "id": "phase1",
+          "title": "学业保卫战 🏫",
+          "date_range": "6/12 – 7月中",
+          "start_date": "2026-06-12",
+          "end_date": "2026-07-15",
+          "status": "active",
+          "tasks": [
+            {
+              "id": "p1t1",
+              "text": "东洋美术史 · 每周全勤到7月底",
+              "done": false,
+              "type": "weekly"
+            },
+            {
+              "id": "p1t2",
+              "text": "西洋美术史 · 每周全勤到7月底",
+              "done": false,
+              "type": "weekly"
+            },
+            {
+              "id": "p1t3",
+              "text": "文芸学概论 · 每周全勤到7月底",
+              "done": false,
+              "type": "weekly"
+            },
+            {
+              "id": "p1t4",
+              "text": "确认每门课期末形式（考试/レポート）并记进日历",
+              "done": false
+            },
+            {
+              "id": "p1t5",
+              "text": "出席系统上线：前晚双闹钟 + 手机时间锁盒",
+              "done": false
+            },
+            {
+              "id": "p1t6",
+              "text": "韩语热身：每天睡前10-15分钟背词",
+              "done": false,
+              "type": "daily"
+            },
+            {
+              "id": "p1t7",
+              "text": "博物館概論 · 回家整理缺席回数，补齐缺少的教案（已拿到最近一次，其余待确认）",
+              "done": false,
+              "urgent": true
+            },
+            {
+              "id": "p1t8",
+              "text": "博物館参観レポート×2（博物館概論+博物館資料論）· 下周六前提交",
+              "done": false,
+              "urgent": true
+            }
+          ]
+        },
+        {
+          "id": "phase2",
+          "title": "期末冲刺 + 死线警报 🔥",
+          "date_range": "7月中 – 8月初",
+          "start_date": "2026-07-15",
+          "end_date": "2026-08-05",
+          "status": "upcoming",
+          "tasks": [
+            {
+              "id": "p2t1",
+              "text": "🚨 7/6–7/21 报名10月TOPIK（先到先得！）",
+              "done": false,
+              "urgent": true
+            },
+            {
+              "id": "p2t2",
+              "text": "提前在韩国教育财团官网注册账号",
+              "done": false
+            },
+            {
+              "id": "p2t3",
+              "text": "三门课期末全部按时交付",
+              "done": false
+            },
+            {
+              "id": "p2t4",
+              "text": "复盘本学期 → 一页「下学期选课原则」",
+              "done": false
+            },
+            {
+              "id": "p2t5",
+              "text": "teamLab · Art Catalyst書類落選。Solution Catalyst課題検討中（4週間以内・ファッションEC調査）",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "phase3",
+          "title": "暑假建设期（双语言轨道）🏗️",
+          "date_range": "8月",
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-31",
+          "status": "upcoming",
+          "tasks": [
+            {
+              "id": "p3t1",
+              "text": "雅思定位模考一套（剑桥真题）",
+              "done": false
+            },
+            {
+              "id": "p3t2",
+              "text": "报名8月底大阪机考雅思",
+              "done": false
+            },
+            {
+              "id": "p3t3",
+              "text": "雅思集中备考4-5周（目标总分7.0）",
+              "done": false
+            },
+            {
+              "id": "p3t4",
+              "text": "韩语升档：每天30分钟",
+              "done": false,
+              "type": "daily"
+            },
+            {
+              "id": "p3t5",
+              "text": "香港项目对比表（HKU/CUHK/HKBU等）",
+              "done": false
+            },
+            {
+              "id": "p3t6",
+              "text": "履历素材库 + 摄影小作品集整理",
+              "done": false
+            },
+            {
+              "id": "p3t7",
+              "text": "竞品叙事分析文（米哈游/鹰角/叠纸批评 → writing sample）",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "phase4",
+          "title": "收获季 + 新学期启动 🚀",
+          "date_range": "9月",
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-30",
+          "status": "upcoming",
+          "tasks": [
+            {
+              "id": "p4t1",
+              "text": "考雅思 → 出分，决定是否二刷",
+              "done": false
+            },
+            {
+              "id": "p4t2",
+              "text": "韩语进入TOPIK真题模式（10/18考试）",
+              "done": false
+            },
+            {
+              "id": "p4t3",
+              "text": "按选课原则选秋学期课程",
+              "done": false
+            },
+            {
+              "id": "p4t4",
+              "text": "PS（个人陈述）故事大纲",
+              "done": false
+            },
+            {
+              "id": "p4t5",
+              "text": "开学前：课表进日历、作息校准",
+              "done": false
+            },
+            {
+              "id": "p4t6",
+              "text": "🔓 圣环短篇demo解封开工！",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "deadlines": [
+        {
+          "label": "TOPIK报名开始（抢！）",
+          "date": "2026-07-06",
+          "emoji": "🚨",
+          "urgent": true
+        },
+        {
+          "label": "TOPIK报名截止",
+          "date": "2026-07-21",
+          "emoji": "⏰"
+        },
+        {
+          "label": "学期课程结束",
+          "date": "2026-07-17",
+          "emoji": "🏫"
+        },
+        {
+          "label": "雅思考试（大阪）",
+          "date": "2026-08-29",
+          "emoji": "🇬🇧",
+          "note": "待报名确认"
+        },
+        {
+          "label": "TOPIK考试日",
+          "date": "2026-10-18",
+          "emoji": "🇰🇷"
+        }
+      ],
+      "korean_grammar_plan": {
+        "total_weeks": 17,
+        "phases": [
+          {
+            "name": "基础期",
+            "weeks": "第1-4周（7月）",
+            "daily_minutes": 15,
+            "grammar_per_week": "3-4个",
+            "weekly_content": [
+              {
+                "week": 1,
+                "topic": "助词 은/는、이/가、을/를、에/에서",
+                "jp": "は/が/を/に/で",
+                "done": false
+              },
+              {
+                "week": 2,
+                "topic": "现在时 -아/어요 + 过去时 -았/었어요",
+                "jp": "です・ます/でした",
+                "done": false
+              },
+              {
+                "week": 3,
+                "topic": "-고 싶다、-ㄹ 수 있다、-지 못하다",
+                "jp": "たい/できる/できない",
+                "done": false
+              },
+              {
+                "week": 4,
+                "topic": "-고、-지만、-(으)니까",
+                "jp": "て/けど/から",
+                "done": false
+              }
+            ]
+          },
+          {
+            "name": "扩展期",
+            "weeks": "第5-8周（8月）",
+            "daily_minutes": 30,
+            "grammar_per_week": "5个",
+            "weekly_content": [
+              {
+                "week": 5,
+                "topic": "-(으)면、-아/어서、-(으)ㄹ 거예요",
+                "jp": "たら/ので/未来形",
+                "done": false
+              },
+              {
+                "week": 6,
+                "topic": "-고 있다、-아/어 보다、-(으)세요",
+                "jp": "ている/てみる/敬語",
+                "done": false
+              },
+              {
+                "week": 7,
+                "topic": "-지 마세요、-(으)ㄹ까요、-아/어도",
+                "jp": "ないで/ましょうか/ても",
+                "done": false
+              },
+              {
+                "week": 8,
+                "topic": "复习+第一套真题模考",
+                "jp": "",
+                "done": false
+              }
+            ]
+          },
+          {
+            "name": "真题期",
+            "weeks": "第9-17周（9-10月）",
+            "daily_minutes": 30,
+            "grammar_per_week": "真题错题复习",
+            "weekly_content": [
+              {
+                "week": "9-17",
+                "topic": "每周一套真题+错题语法重点复习",
+                "jp": "",
+                "done": false
+              }
+            ]
+          }
+        ]
+      },
+      "ielts": {
+        "target": "总分7.0（8月底大阪机考）",
+        "baseline_score": null,
+        "exam_registered": false,
+        "exam_date": null,
+        "milestones": [
+          {
+            "label": "完成定位模考",
+            "done": false
+          },
+          {
+            "label": "报名机考",
+            "done": false
+          },
+          {
+            "label": "Task 1 五种图表各写2篇",
+            "done": false
+          },
+          {
+            "label": "口语Part 2题库串题完成",
+            "done": false
+          },
+          {
+            "label": "考试！",
+            "done": false
+          }
+        ]
+      }
+    }
+  ],
+  "daily_anchors": [
+    "睡眠时间锁盒",
+    "好好吃饭（对心心的承诺）",
+    "记账过一眼",
+    "韩语每日打卡",
+    "想找小苏随时来"
+  ],
+  "language_tracker_removed": {
+    "korean": {
+      "registration_window": "暂不考试",
+      "registered": false,
+      "daily_minutes_current": 15,
+      "vocab_count": 30,
+      "streak_days": 0
+    },
+    "french": {
+      "vocab_count": 30,
+      "streak_days": 0
+    },
+    "jlpt": {
+      "milestones": [
+        {
+          "label": "春天开放报名就报名",
+          "done": false
+        },
+        {
+          "label": "买一本N1真题集",
+          "done": false
+        },
+        {
+          "label": "做一套模拟题摸底",
+          "done": false
+        },
+        {
+          "label": "考试！",
+          "done": false
+        }
+      ],
+      "baseline_score": "在日本读本科中"
+    },
+    "ielts": {
+      "milestones": [
+        {
+          "label": "定一个考试时间",
+          "done": false
+        },
+        {
+          "label": "剑桥真题定位模考",
+          "done": false
+        },
+        {
+          "label": "集中备考4–5周",
+          "done": false
+        },
+        {
+          "label": "考试！",
+          "done": false
+        }
+      ],
+      "exam_registered": false
+    }
+  },
+  "deadlines_past": [
+    {
+      "label": "CULTURAL JOB FAIR（京都艺术中心）",
+      "date": "2026-12-05",
+      "emoji": "🎨",
+      "note": "12/6 15:30入场（改约）"
+    },
+    {
+      "label": "博物館経営論レポート「茶道資料館のミュージアムマネージメントを視察して」",
+      "date": "2026-12-12",
+      "emoji": "🍵",
+      "note": "12/12（土）上课时交纸质版"
+    }
+  ],
+  "meta": {
+    "owner": "可颂喵公主 星星",
+    "created": "2026-06-12",
+    "last_updated": "2026-12-17",
+    "updated_by": "小苏",
+    "current_period": "2026年冬 · 12月–3月作战计划"
+  }
+}
