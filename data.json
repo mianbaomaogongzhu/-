@@ -101,5 +101,12 @@
       "events": "约20个",
       "endings": "2-3种"
     }
-  }
+  },
+  "someday": [
+    {
+      "emoji": "📊",
+      "label": "MOS Excel",
+      "note": "有空想考"
+    }
+  ]
 }

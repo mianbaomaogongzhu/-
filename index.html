@@ -398,8 +398,9 @@ function renderGoals(){
     }
     h += gcard(emoji, title, sub, right, extra);
   });
-  const g = DATA.game_project;
-  if (g) h += `<div class="parked"><h3>先放着的</h3><div><span>🎮</span><span>${esc(g.name)}</span><span>${esc(g.status)}</span></div></div>`;
+  const g = DATA.game_project, rows = (DATA.someday || []).map(x => [x.emoji || "🌙", x.label, x.note || ""]);
+  if (g) rows.push(["🎮", g.name, g.status]);
+  if (rows.length) h += '<div class="parked"><h3>先放着的</h3>' + rows.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join("") + "</div>";
   box.innerHTML = h || '<p class="empty">还没有写下来的目标 ☁️</p>';
 }
 
