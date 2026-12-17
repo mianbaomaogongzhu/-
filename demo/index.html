@@ -101,6 +101,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 .chip.sg{background:var(--sky-soft);color:var(--sky-ink)}
 .chip.dl{background:var(--halo-soft);color:var(--halo-ink)}
 .chip.wait{background:var(--rose-soft);color:var(--rose)}
+.item.ticked .chk{background:var(--rose);border-color:var(--rose);color:#fff}
+.item.ticked .text{color:var(--ink2)}
+.item .sub2{font-size:12px;color:var(--ink2);margin-top:1px}
+.item .eg{display:inline-block;font-size:10.5px;color:var(--halo-ink);border:1px solid var(--halo);border-radius:999px;padding:0 7px;margin-left:7px;vertical-align:2px;line-height:1.5}
+.daily{margin-top:12px;padding:2px 16px}
 .hint{font-size:12px;color:var(--ink2);text-align:center;margin-top:2px;line-height:1.7}
 
 /* 撤回 */
@@ -165,12 +170,13 @@ footer a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
 
   <div class="page" id="p-todo">
     <section class="sec">
-      <h2>单词本 <small id="wsub"></small></h2>
+      <h2>每天的 <small id="wsub"></small></h2>
       <div class="decks" id="decks"></div>
       <p class="empty" id="wmsg">读取中…</p>
+      <div id="daily"></div>
     </section>
     <section class="sec">
-      <h2>要干的事 <span class="tag" id="sample" hidden>示例</span></h2>
+      <h2>要干的事</h2>
       <div id="todo"><p class="empty">读取中…</p></div>
       <p class="hint">跟小苏随口说一声，就会自己进来 🐷</p>
     </section>
@@ -178,6 +184,7 @@ footer a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
 
   <footer>
     <span id="foot"></span><br>
+    <span id="sync"></span><br>
     <a href="../">回旧面板</a>
   </footer>
 </main>
@@ -231,7 +238,82 @@ const store = {
 };
 
 let DATA = null, WORDS = null, PROG = null, TODO = null;
-let DONE = store.get("panel.demo.done", []);
+
+/* ---------- 打勾同步（和单词本用同一把密钥） ---------- */
+const STATE_BRANCH = "panel-state", STATE_PATH = "state.json";
+const STATE_API = `https://api.github.com/repos/${CFG.owner}/${encodeURIComponent(CFG.repo)}/contents/${STATE_PATH}`;
+const STATE_RAW = `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${STATE_BRANCH}/${STATE_PATH}`;
+const b64enc = s => btoa(unescape(encodeURIComponent(s)));
+const b64dec = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g, ""))));
+const gh = tk => ({"Authorization":"Bearer " + tk, "Accept":"application/vnd.github+json"});
+function token(){
+  const w = store.get("wb.settings", null);
+  if (w && w.token) return w.token;
+  try{ return localStorage.getItem("gh_token_bread") || ""; }catch(e){ return ""; }
+}
+const blank = () => ({v:1, done:{}, daily:{}});
+let REMOTE = Object.assign(blank(), store.get("panel.state", null)), SHA = null, OPS = store.get("panel.ops", []);
+let syncing = false, syncAgain = false;
+function applyOps(st, ops){
+  const s = {v:1, done:Object.assign({}, st.done), daily:JSON.parse(JSON.stringify(st.daily || {}))};
+  for (const o of ops){
+    if (o.t === "done") s.done[o.id] = o.d;
+    else if (o.t === "undo") delete s.done[o.id];
+    else if (o.t === "daily"){ s.daily[o.day] = s.daily[o.day] || {}; if (o.v) s.daily[o.day][o.id] = 1; else delete s.daily[o.day][o.id]; }
+  }
+  const keep = addDays(studyKey(), -14);
+  Object.keys(s.daily).forEach(k => { if (k < keep || !Object.keys(s.daily[k]).length) delete s.daily[k]; });
+  return s;
+}
+const view = () => applyOps(REMOTE, OPS);
+const isDone = id => !!view().done[id];
+function addOp(o){ OPS.push(o); store.set("panel.ops", OPS); renderTodo(); renderDaily(); renderCd(); pushState(); }
+function setSync(kind, msg){
+  $("sync").textContent = kind === "local" ? "打勾只记在这台手机上 · 在单词本的设置里填过密钥就会同步"
+    : kind === "busy" ? "同步中…" : kind === "ok" ? "打勾已同步" + (msg ? " " + msg : "")
+    : "没同步上：" + msg + "（先记在手机上了）";
+}
+async function pullState(){
+  const tk = token();
+  if (tk){
+    const r = await fetch(STATE_API + "?ref=" + STATE_BRANCH, {headers:gh(tk), cache:"no-store"});
+    if (r.status === 404){ REMOTE = blank(); SHA = null; }
+    else if (r.ok){ const j = await r.json(); REMOTE = Object.assign(blank(), JSON.parse(b64dec(j.content))); SHA = j.sha; }
+    else throw new Error(r.status === 401 ? "密钥不对或已过期" : "读取失败（" + r.status + "）");
+  } else {
+    const r = await fetch(STATE_RAW + "?t=" + Date.now(), {cache:"no-store"});
+    if (r.ok) REMOTE = Object.assign(blank(), await r.json());
+  }
+  store.set("panel.state", REMOTE);
+}
+async function pushState(){
+  const tk = token();
+  if (!tk){ setSync("local"); return; }
+  if (syncing){ syncAgain = true; return; }
+  syncing = true; setSync("busy");
+  try{
+    let ok = !OPS.length;
+    for (let i = 0; i < 3 && !ok; i++){
+      await pullState();
+      const sent = OPS.length, next = applyOps(REMOTE, OPS);
+      if (TODO && TODO.items){ const ids = new Set(TODO.items.map(it => it.id)); Object.keys(next.done).forEach(id => { if (!ids.has(id)) delete next.done[id]; }); }
+      const body = {message:"🎀 面板打勾 " + todayKey(), content:b64enc(JSON.stringify(next, null, 1)), branch:STATE_BRANCH};
+      if (SHA) body.sha = SHA;
+      const r = await fetch(STATE_API, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, gh(tk)), body:JSON.stringify(body)});
+      if (r.status === 409 || r.status === 422) continue;
+      if (r.status === 401) throw new Error("密钥不对或已过期");
+      if (r.status === 403 || r.status === 404) throw new Error("这个密钥没有写入权限");
+      if (!r.ok) throw new Error("保存失败（" + r.status + "）");
+      const j = await r.json(); SHA = (j.content && j.content.sha) || null;
+      REMOTE = next; store.set("panel.state", REMOTE);
+      OPS = OPS.slice(sent); store.set("panel.ops", OPS); ok = true;
+    }
+    if (!ok) throw new Error("同步冲突，等下再试");
+    const t = new Date(); setSync("ok", pad(t.getHours()) + ":" + pad(t.getMinutes()));
+  }catch(e){ setSync("err", e.message || "网络不通"); }
+  syncing = false;
+  if (syncAgain){ syncAgain = false; pushState(); }
+}
 
 /* ---------- 标题 ---------- */
 function renderHead(){
@@ -244,7 +326,7 @@ function renderCd(){
   const box = $("cd");
   if (!DATA && !TODO){ box.innerHTML = '<p class="empty">读不到，等一下再打开试试</p>'; return; }
   const today = todayKey();
-  const fromTodo = ((TODO && TODO.items) || []).filter(it => it.deadline && !DONE.includes(it.id))
+  const fromTodo = ((TODO && TODO.items) || []).filter(it => it.deadline && !isDone(it.id))
     .map(it => ({date:it.deadline, label:it.text, note:it.deadline_label, emoji:"🎀", todo:true}));
   const list = ((DATA && DATA.deadlines) || []).concat(fromTodo).filter(d => d.date >= today).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   if (!list.length){ box.innerHTML = '<p class="empty">最近没有要赶的日子 ☁️</p>'; return; }
@@ -325,8 +407,7 @@ function deadlineChip(it){
 function renderTodo(){
   const box = $("todo");
   if (!TODO){ box.innerHTML = '<p class="empty">读不到，等一下再打开试试</p>'; return; }
-  $("sample").hidden = !(TODO.meta && TODO.meta.sample);
-  const items = (TODO.items || []).filter(it => !DONE.includes(it.id));
+  const items = (TODO.items || []).filter(it => !isDone(it.id));
   $("todon").hidden = !items.length; $("todon").textContent = items.length;
   if (!items.length){ box.innerHTML = '<div class="card"><p class="empty">现在没有要干的事 ☁️</p></div>'; return; }
   box.innerHTML = PILES.map(p => {
@@ -334,27 +415,37 @@ function renderTodo(){
     if (!list.length) return "";
     return `<div class="card pile"><h3><span>${p.emoji}</span>${p.title}<i>${list.length}</i></h3>` + list.map(it => {
       const chips = suggestChip(it) + deadlineChip(it);
-      return `<div class="item" data-id="${esc(it.id)}"><button class="chk" aria-label="做完了：${esc(it.text)}">✓</button><div class="body"><div class="text">${esc(it.text)}</div>${chips ? '<div class="chips">' + chips + "</div>" : ""}</div></div>`;
+      return `<div class="item" data-id="${esc(it.id)}"><button class="chk" aria-label="做完了：${esc(it.text)}">✓</button><div class="body"><div class="text">${esc(it.text)}${it.sample ? '<span class="eg">示例</span>' : ""}</div>${chips ? '<div class="chips">' + chips + "</div>" : ""}</div></div>`;
     }).join("") + "</div>";
   }).join("");
 }
+function renderDaily(){
+  const box = $("daily"), list = (TODO && TODO.daily) || [];
+  if (!list.length){ box.innerHTML = ""; return; }
+  const got = view().daily[studyKey()] || {};
+  box.innerHTML = '<div class="card pile daily">' + list.map(it =>
+    `<div class="item ${got[it.id] ? "ticked" : ""}" data-id="${esc(it.id)}"><button class="chk" aria-pressed="${!!got[it.id]}" aria-label="${esc(it.text)}">✓</button><div class="body"><div class="text">${esc(it.text)}</div>${it.note ? '<div class="sub2">' + esc(it.note) + "</div>" : ""}</div></div>`
+  ).join("") + "</div>";
+}
+$("daily").addEventListener("click", e => {
+  const b = e.target.closest(".chk"); if (!b) return;
+  const id = b.closest(".item").dataset.id, day = studyKey();
+  addOp({t:"daily", day, id, v:!(view().daily[day] || {})[id]});
+});
 let toastTimer = null, lastDone = null;
 $("todo").addEventListener("click", e => {
   const b = e.target.closest(".chk"); if (!b) return;
   const row = b.closest(".item"), id = row.dataset.id;
+  if (row.classList.contains("gone")) return;
   row.classList.add("gone");
   setTimeout(() => {
-    if (!DONE.includes(id)) DONE.push(id);
-    store.set("panel.demo.done", DONE); lastDone = id; renderTodo(); renderCd();
+    lastDone = id; addOp({t:"done", id, d:todayKey()});
     const it = (TODO.items || []).find(x => x.id === id);
     $("toastmsg").textContent = "做完了：" + (it ? it.text : "");
     $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 5000);
   }, 320);
 });
-$("undo").onclick = () => {
-  DONE = DONE.filter(x => x !== lastDone); store.set("panel.demo.done", DONE);
-  $("toast").hidden = true; renderTodo(); renderCd();
-};
+$("undo").onclick = () => { $("toast").hidden = true; if (lastDone) addOp({t:"undo", id:lastDone}); lastDone = null; };
 
 /* ---------- 启动 ---------- */
 const TABS = ["goals","days","todo"];
@@ -369,19 +460,23 @@ function route(){
 }
 addEventListener("hashchange", route);
 function renderAll(){
-  renderHead(); renderCd(); renderWords(); renderGoals(); renderTodo();
+  renderHead(); renderCd(); renderWords(); renderDaily(); renderGoals(); renderTodo();
   const t = new Date();
   $("foot").textContent = `${pad(t.getHours())}:${pad(t.getMinutes())} 刚读过一遍`;
 }
 async function load(){
-  const [d, w, p, t] = await Promise.allSettled([
-    getJSON("../data.json"), getJSON("../words/words.json"), getJSON(PROGRESS_RAW), getJSON("todo.json")
+  const [d, w, p, t, st] = await Promise.allSettled([
+    getJSON("../data.json"), getJSON("../words/words.json"), getJSON(PROGRESS_RAW), getJSON("../todo.json"), pullState()
   ]);
   DATA = d.status === "fulfilled" ? d.value : DATA;
   WORDS = w.status === "fulfilled" ? w.value : WORDS;
   PROG = p.status === "fulfilled" ? p.value : PROG;
   TODO = t.status === "fulfilled" ? t.value : TODO;
   renderAll();
+  if (!token()) setSync("local");
+  else if (st.status === "rejected") setSync("err", st.reason.message || "网络不通");
+  else if (OPS.length) pushState();
+  else setSync("ok");
 }
 renderHead();
 route();

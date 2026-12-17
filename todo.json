@@ -2,13 +2,18 @@
   "meta": {
     "updated": "2026-12-17",
     "by": "小苏",
-    "sample": true
+    "next_id": 4
   },
+  "daily": [
+    {"id": "en", "text": "英语过100个词", "note": "状态差就保底20个"}
+  ],
   "items": [
     {
       "id": "t1",
       "pile": "go",
       "text": "去一趟入管局",
+      "sample": true,
+      "added": "2026-12-17",
       "suggest": [
         {"date": "2026-12-22", "when": "上午", "why": "3限之前没课"},
         {"date": "2026-12-23", "when": "上午", "why": "4限之前没课"},
@@ -19,6 +24,8 @@
       "id": "t2",
       "pile": "buy",
       "text": "沐浴露",
+      "sample": true,
+      "added": "2026-12-17",
       "suggest": [
         {"date": "2026-12-18", "when": "2限和6限中间", "why": "反正人在外面，中间空着"},
         {"date": "2026-12-19", "when": "下课回家路上", "why": "只有上午一节课"},
@@ -29,6 +36,8 @@
       "id": "t3",
       "pile": "home",
       "text": "下载BCG的エントリーシート，只看题目",
+      "sample": true,
+      "added": "2026-12-17",
       "deadline": "2026-12-31",
       "deadline_label": "月底前决定投不投",
       "suggest": [
