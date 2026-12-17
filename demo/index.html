@@ -66,19 +66,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offse
 
 /* 单词本 */
 .decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.deck{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 12px 16px;background:var(--milk);border-radius:999px 999px 24px 24px;position:relative;box-shadow:0 18px 40px -24px rgba(173,90,124,.5);min-height:228px}
+.deck{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 12px 13px;background:var(--milk);border-radius:999px 999px 24px 24px;position:relative;box-shadow:0 18px 40px -24px rgba(173,90,124,.5);min-height:0}
 .deck::before{content:"";position:absolute;inset:6px;border:1px solid var(--halo);border-radius:inherit;opacity:.5;pointer-events:none}
 .deck:active{transform:scale(.985)}
 .deck .native{font-size:21px;line-height:1.2}
 .deck .native.ko{font-family:var(--ko);font-weight:700}
 .deck .native.fr{font-family:var(--fr);font-weight:600;font-style:italic;font-size:25px}
-.deck .num{font-family:var(--ko);font-weight:700;font-size:44px;line-height:1;margin-top:14px}
+.deck .num{font-family:var(--ko);font-weight:700;font-size:38px;line-height:1;margin-top:8px}
 .deck .num small{font-family:var(--ui);font-size:12px;font-weight:400;margin-left:3px;color:var(--ink2)}
-.deck .num.ok{font-size:34px;color:var(--rose);padding:5px 0}
-.deck .state{font-family:var(--zh-serif);font-size:14.5px;margin-top:8px}
+.deck .num.ok{font-size:30px;color:var(--rose);padding:4px 0}
+.deck .state{font-family:var(--zh-serif);font-size:14.5px;margin-top:5px}
 .deck .sub{font-size:11.5px;color:var(--ink2);margin-top:3px}
 .deck .grow{flex:1}
-.deck .foot{font-size:11.5px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.deck .foot{font-size:11.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
 .deck .foot b{color:var(--halo-ink);font-weight:600}
 
 /* 要干的事 */
@@ -151,11 +151,6 @@ footer a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
 
   <div class="page" id="p-goals">
     <section class="sec">
-      <h2>单词本 <small id="wsub"></small></h2>
-      <div class="decks" id="decks"></div>
-      <p class="empty" id="wmsg">读取中…</p>
-    </section>
-    <section class="sec">
       <h2>远一点的目标</h2>
       <div id="goals"><p class="empty">读取中…</p></div>
     </section>
@@ -169,6 +164,11 @@ footer a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
   </div>
 
   <div class="page" id="p-todo">
+    <section class="sec">
+      <h2>单词本 <small id="wsub"></small></h2>
+      <div class="decks" id="decks"></div>
+      <p class="empty" id="wmsg">读取中…</p>
+    </section>
     <section class="sec">
       <h2>要干的事 <span class="tag" id="sample" hidden>示例</span></h2>
       <div id="todo"><p class="empty">读取中…</p></div>
@@ -281,7 +281,7 @@ function renderWords(){
     else { num = `<div class="num">${left}<small>张</small></div>`; state = lg.d > 0 ? `已经背了 ${lg.d} 张` : "今天还没背"; sub = `复习 ${due} · 新词 ${fresh}`; }
     const tr = DATA && DATA.language_tracker && DATA.language_tracker[lang === "ko" ? "korean" : "french"];
     const next = ((tr && tr.milestones) || []).map(m => +((/累计\s*(\d+)\s*词/.exec(m.label) || [])[1] || 0)).filter(n => n > learned).sort((a,b) => a-b)[0];
-    const foot = `已学 <b>${learned}</b> 词` + (st > 0 ? ` · 连续 <b>${st}</b> 天` : "") + (next ? `<br>下一站 ${next} 词` : "");
+    const foot = `已学 <b>${learned}</b> 词` + (st > 0 ? ` · 连续 <b>${st}</b> 天` : "") + (next ? ` · 下一站 ${next}` : "");
     return `<a class="deck" href="../words/"><div class="native ${lang}">${LANGS[lang].native}</div>${num}<div class="state">${state}</div><div class="sub">${sub}</div><div class="grow"></div><div class="foot">${foot}</div></a>`;
   }).join("");
   $("wsub").textContent = "背完这里自己会变";
